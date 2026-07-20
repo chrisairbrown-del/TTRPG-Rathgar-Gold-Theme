@@ -1,0 +1,1615 @@
+/* ====================================================================
+   Rathgar -- a gold-and-parchment TTRPG theme for Obsidian, built for
+   dashboard-style campaign notes: dataview/dataviewjs query cards,
+   Fantasy Statblocks, Dice Roller, Buttons, Kanban, and Canvas boards.
+   ==================================================================== */
+
+/* @settings
+
+name: TTRPG - Rathgar Gold
+id: rathgar-theme
+settings:
+    -
+        id: rg-backdrop-heading
+        title: Dashboard backdrops
+        description: Optional background photos for dashboard-style notes and Canvas cards. Ships with none. Drop your own image into this theme's images/ folder and paste a matching url(...) value below, or leave blank for no backdrop.
+        type: heading
+        level: 2
+    -
+        id: rg-backdrop-session
+        title: Session-dashboard note backdrop
+        description: 'Applies to notes tagged cssclasses: [dashboard-sr]. Example value: url("images/session-backdrop.jpg")'
+        type: variable-text
+        default: 'none'
+    -
+        id: rg-backdrop-world
+        title: World-building dashboard note backdrop
+        description: 'Applies to notes tagged cssclasses: [dashboard-wb]. Example value: url("images/world-backdrop.jpg")'
+        type: variable-text
+        default: 'none'
+    -
+        id: rg-backdrop-canvas-card
+        title: Canvas card backdrop
+        description: 'Applies to crimson-metadata cards inside a Canvas board embedding a session dashboard. Example value: url("images/canvas-card-backdrop.jpg")'
+        type: variable-text
+        default: 'none'
+
+*/
+
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("fonts/CinzelDecorative-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("fonts/CinzelDecorative-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("fonts/CinzelDecorative-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --rg-font-display: "Cinzel Decorative", ui-serif, "Iowan Old Style", Georgia, serif;
+  --rg-font-body: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --rg-font-mono: "Fira Code", ui-monospace, "Cascadia Code", Consolas, monospace;
+  /* Shared 4-point sparkle mask -- same glyph as the note hr divider
+     ornament, reused for the folder-tree icons/chevron below so the
+     whole vault shares one decorative mark instead of two. */
+  --rg-sparkle-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDBMMTQuNSA5LjVMMjQgMTJMMTQuNSAxNC41TDEyIDI0TDkuNSAxNC41TDAgMTJMOS41IDkuNVoiLz48L3N2Zz4=");
+  /* Candle-flame mask for file icons, distinct from the folder sparkle,
+     tying to the same candlelit/arcane mood language used elsewhere in
+     the palette. */
+  --rg-flame-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJjLTMgNC01IDctNSAxMWE1IDUgMCAwIDAgMTAgMGMwLTItMS0zLjUtMi01IDAuMyAxLjUtMC41IDItMSAxLTEtMS41IDAtNC0yLTdaIi8+PC9zdmc+");
+}
+
+/* ---- Dark mode (the vault's primary/active mode) ---- */
+.theme-dark {
+  --rg-ground: #0a0a0c;
+  --rg-surface: #131316;
+  --rg-surface-alt: #1a1a1e;
+  --rg-border: rgba(240, 178, 58, 0.35);
+  --rg-text: #f2f0ec;
+  --rg-text-muted: #a8a6a1;
+
+  --rg-accent-gold: #f0b23a;
+  --rg-accent-gold-bright: #ffc966;
+  --rg-accent-crimson: #e0343f;
+  --rg-accent-crimson-bright: #ff5b63;
+  --rg-backdrop-session: none;
+  --rg-backdrop-canvas-card: none;
+  --rg-status-alive: #59c27a;
+  --rg-status-deceased: #8b8f97;
+  --rg-status-unknown: #9d7fe0;
+  --rg-status-urgent: #ff7a3d;
+
+  --background-primary: var(--rg-ground);
+  --background-primary-alt: var(--rg-surface);
+  --background-secondary: var(--rg-surface);
+  --background-secondary-alt: var(--rg-surface-alt);
+  --background-modifier-border: var(--rg-border);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.45);
+  --background-modifier-success: rgba(89, 194, 122, 0.18);
+  --background-modifier-error: rgba(224, 52, 63, 0.18);
+  --background-modifier-error-rgb: 224, 52, 63;
+  --background-modifier-form-field: var(--rg-surface-alt);
+  --background-modifier-hover: rgba(240, 178, 58, 0.12);
+
+  --text-normal: var(--rg-text);
+  --text-muted: var(--rg-text-muted);
+  --text-faint: rgba(168, 166, 161, 0.6);
+  --text-error: var(--rg-accent-crimson-bright);
+  --text-success: var(--rg-status-alive);
+  --text-accent: var(--rg-accent-gold-bright);
+  --text-accent-hover: var(--rg-accent-gold);
+  --text-on-accent: #0a0a0c;
+  --text-selection: rgba(240, 178, 58, 0.28);
+  --text-highlight-bg: rgba(240, 178, 58, 0.32);
+
+  --interactive-normal: var(--rg-surface-alt);
+  --interactive-hover: #232329;
+  --interactive-accent: var(--rg-accent-gold);
+  --interactive-accent-hover: var(--rg-accent-gold-bright);
+  --interactive-accent-rgb: 240, 178, 58;
+
+  --divider-color: var(--rg-border);
+  --code-background: var(--rg-surface-alt);
+  --code-normal: var(--rg-accent-gold-bright);
+}
+
+/* ---- Light mode ---- */
+.theme-light {
+  /* Warm parchment palette: a stark cool-white/light-gray pair reads
+     clinical against the gold accent, so this uses muted warm beige/
+     cream instead, with the same surface-lighter-than-ground
+     relationship as dark mode, just toned way down. */
+  --rg-ground: #ddd3ba;
+  --rg-surface: #e9e0c8;
+  --rg-surface-alt: #cfc2a0;
+  --rg-border: rgba(156, 111, 24, 0.35);
+  --rg-text: #26211a;
+  --rg-text-muted: #6d6353;
+
+  /* Deep honey bronze: deliberately less saturated than a true gold,
+     since a more vivid hue clashes with the parchment ground. */
+  --rg-accent-gold: #9c6f18;
+  --rg-accent-gold-bright: #bd8c2a;
+  --rg-accent-crimson: #c81e2c;
+  --rg-accent-crimson-bright: #e83345;
+
+  --rg-status-alive: #1f9a4f;
+  --rg-status-deceased: #6b6f76;
+  --rg-status-unknown: #7455c9;
+  --rg-status-urgent: #d85a1f;
+
+  --background-primary: var(--rg-ground);
+  --background-primary-alt: var(--rg-surface);
+  --background-secondary: var(--rg-surface);
+  --background-secondary-alt: var(--rg-surface-alt);
+  --background-modifier-border: var(--rg-border);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.12);
+  --background-modifier-success: rgba(31, 154, 79, 0.14);
+  --background-modifier-error: rgba(200, 30, 44, 0.14);
+  --background-modifier-error-rgb: 200, 30, 44;
+  --background-modifier-form-field: var(--rg-surface-alt);
+  --background-modifier-hover: rgba(156, 111, 24, 0.12);
+
+  --text-normal: var(--rg-text);
+  --text-muted: var(--rg-text-muted);
+  --text-faint: rgba(109, 99, 83, 0.6);
+  --text-error: var(--rg-accent-crimson);
+  --text-success: var(--rg-status-alive);
+  --text-accent: var(--rg-accent-gold);
+  --text-accent-hover: var(--rg-accent-gold-bright);
+  --text-on-accent: #fffaf0;
+  --text-selection: rgba(156, 111, 24, 0.22);
+  --text-highlight-bg: rgba(156, 111, 24, 0.26);
+
+  --interactive-normal: var(--rg-surface-alt);
+  --interactive-hover: #d3c7a8;
+  --interactive-accent: var(--rg-accent-gold);
+  --interactive-accent-hover: var(--rg-accent-gold-bright);
+  --interactive-accent-rgb: 156, 111, 24;
+
+  --divider-color: var(--rg-border);
+  --code-background: var(--rg-surface-alt);
+  --code-normal: var(--rg-accent-gold);
+}
+
+/* ---- Base typography, both modes ---- */
+body {
+  --font-text: var(--rg-font-body);
+  --font-interface: var(--rg-font-body);
+  --font-monospace: var(--rg-font-mono);
+}
+
+/* ---- Gold scrollbars, vault-wide (Obsidian runs on Chromium, so
+   ::-webkit-scrollbar gives full styling control). Thin, low-opacity,
+   and invisible until the scrollable area is hovered -- pure CSS can't
+   detect "actively scrolling" (that needs JS, which theme.css can't
+   run), so hover-to-reveal is the closest approximation. ---- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+*:hover {
+  scrollbar-color: color-mix(in srgb, var(--rg-accent-gold) 55%, transparent) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 8px;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 55%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--rg-accent-gold-bright);
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.HyperMD-header {
+  font-family: var(--rg-font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Heading underlines, vault-wide: full-width border-bottom stepping
+   down in thickness/brightness by depth, the same "brightness signals
+   hierarchy" language used for folder depth and chevron state
+   elsewhere in this file. */
+.markdown-rendered h1 {
+  font-size: 2.05rem;
+  border-bottom: 3px solid var(--rg-accent-gold-bright);
+  padding-bottom: 0.4rem;
+}
+
+.markdown-rendered h2 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  border-bottom: 2px solid var(--rg-accent-gold);
+  padding-bottom: 0.35rem;
+}
+
+.markdown-rendered h3 {
+  border-bottom: 1px solid color-mix(in srgb, var(--rg-accent-gold) 55%, transparent);
+  padding-bottom: 0.3rem;
+}
+/* Float containment: a normal block box sitting next to a float wraps
+   its TEXT around the float, but its own border/background still spans
+   the full container width behind the float unless it establishes its
+   own block formatting context. Without this, the h1/h2/h3 gold
+   underline bars visibly cut behind a floating infobox instead of
+   stopping short of it. overflow:hidden alone has no visible effect,
+   since Obsidian's base heading CSS sets an explicit width on
+   <h1>/<h2>/<h3> (headings are wrapped in their own .el-h1/.el-h2 div),
+   which overrides the shrink-to-fit behavior overflow:hidden's new
+   block formatting context would otherwise trigger -- an explicit
+   width always wins over the auto-shrink calculation. Explicit
+   width:fit-content forces the shrink instead. */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3 {
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+}
+
+a.internal-link,
+.cm-hmd-internal-link {
+  color: var(--rg-accent-gold-bright);
+  text-decoration: none;
+}
+a.internal-link:hover,
+.cm-hmd-internal-link:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: var(--text-selection);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rg-accent-gold-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+/* ====================================================================
+   Callout system + divider fix.
+
+   Suggested semantic mapping for a TTRPG campaign vault: [!success] =
+   confirmed/gospel canon, [!example] = established canon, [!warning] =
+   DM-only content, [!danger] = an unconfirmed idea, [!caution] = under
+   construction. Plus non-label utility types: [!info] = neutral
+   reference, [!tip] = DM utility note, [!question] = open questions/
+   gaps, [!quote] = read-aloud scene description.
+
+   Design language: solid border = confirmed/stable content (success,
+   example, warning, info, tip, quote). Dashed border = provisional/
+   incomplete content (danger, caution, question), tying those three
+   together as one visual family without inventing a sixth label.
+   ==================================================================== */
+
+.callout[data-callout="success"] {
+  --callout-color: 89, 194, 122;
+  --callout-icon: sparkles;
+}
+.theme-light .callout[data-callout="success"] {
+  --callout-color: 31, 154, 79;
+}
+
+.callout[data-callout="example"] {
+  --callout-color: 240, 178, 58;
+  --callout-icon: scroll;
+}
+.theme-light .callout[data-callout="example"] {
+  --callout-color: 156, 111, 24;
+}
+
+.callout[data-callout="warning"] {
+  --callout-color: 157, 127, 224;
+  --callout-icon: eye-off;
+}
+.theme-light .callout[data-callout="warning"] {
+  --callout-color: 116, 85, 201;
+}
+
+.callout[data-callout="danger"] {
+  --callout-color: 144, 137, 160;
+  --callout-icon: flask-conical;
+}
+.theme-light .callout[data-callout="danger"] {
+  --callout-color: 111, 101, 128;
+}
+.callout[data-callout="danger"] {
+  border-style: dashed;
+}
+
+.callout[data-callout="caution"] {
+  --callout-color: 255, 122, 61;
+  --callout-icon: hammer;
+}
+.theme-light .callout[data-callout="caution"] {
+  --callout-color: 216, 90, 31;
+}
+.callout[data-callout="caution"] {
+  border-style: dashed;
+}
+
+.callout[data-callout="info"] {
+  --callout-color: 168, 166, 161;
+  --callout-icon: info;
+}
+.theme-light .callout[data-callout="info"] {
+  --callout-color: 99, 102, 109;
+}
+
+.callout[data-callout="tip"] {
+  --callout-color: 79, 184, 176;
+  --callout-icon: lightbulb;
+}
+.theme-light .callout[data-callout="tip"] {
+  --callout-color: 43, 136, 128;
+}
+
+.callout[data-callout="question"] {
+  --callout-color: 168, 166, 161;
+  --callout-icon: help-circle;
+}
+.theme-light .callout[data-callout="question"] {
+  --callout-color: 99, 102, 109;
+}
+.callout[data-callout="question"] {
+  border-style: dashed;
+}
+
+.callout[data-callout="quote"] {
+  --callout-color: 240, 178, 58;
+  --callout-icon: quote;
+}
+.theme-light .callout[data-callout="quote"] {
+  --callout-color: 156, 111, 24;
+}
+.callout[data-callout="quote"] .callout-content {
+  font-style: italic;
+  line-height: 1.65;
+}
+
+/* ---- Divider (hr): inline-SVG mask instead of a Unicode glyph, since
+   a Unicode sparkle character can silently render as a plain dash
+   depending on font fallback. A hand-authored 4-point sparkle as a CSS
+   mask, colored via background-color, tracks the theme tokens and
+   light/dark mode correctly with zero font dependency. ---- */
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  background-color: var(--rg-border);
+  background-image: linear-gradient(var(--background-primary), var(--background-primary));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 26px 1px;
+  margin: 2rem 0;
+  position: relative;
+  overflow: visible;
+}
+.markdown-rendered hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  background-color: var(--rg-accent-gold-bright);
+  -webkit-mask-image: var(--rg-sparkle-mask);
+  mask-image: var(--rg-sparkle-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ====================================================================
+   Dashboard-specific scoping, via `cssclasses: [dashboard-wb]` /
+   `[dashboard-sr]` frontmatter on a note -- NOT applied vault-wide.
+   Regular notes (NPCs, sessions, world/faction files) stay on the
+   plain callout/typography treatment above; only notes opting into one
+   of these two classes get the full-bleed photo + glass card treatment.
+   Targets both reading-view and source/live-preview containers since
+   cssclasses lands on both.
+   ==================================================================== */
+
+/* cssclasses lands directly on the SAME element as .markdown-preview-
+   view/.markdown-source-view, not on some separate wrapping ancestor --
+   a descendant-combinator selector (".dashboard-sr .markdown-preview-
+   view", a space between the two classes) can never match two classes
+   sitting on one element, so a photo background set that way silently
+   never applies. The compound (no-space, same-element) form below is
+   the one that actually matches; the descendant form is kept alongside
+   it in case any Obsidian view context nests them instead. */
+.dashboard-wb .markdown-preview-view,
+.dashboard-wb .markdown-source-view,
+.dashboard-wb.markdown-preview-view,
+.dashboard-wb.markdown-source-view,
+.dashboard-sr .markdown-preview-view,
+.dashboard-sr .markdown-source-view,
+.dashboard-sr.markdown-preview-view,
+.dashboard-sr.markdown-source-view {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.theme-dark .dashboard-wb .markdown-preview-view,
+.theme-dark .dashboard-wb .markdown-source-view,
+.theme-dark .dashboard-wb.markdown-preview-view,
+.theme-dark .dashboard-wb.markdown-source-view {
+  background-image: linear-gradient(180deg, rgba(6, 6, 8, 0.42), rgba(6, 6, 8, 0.64)), var(--rg-backdrop-world);
+}
+.theme-dark .dashboard-sr .markdown-preview-view,
+.theme-dark .dashboard-sr .markdown-source-view,
+.theme-dark .dashboard-sr.markdown-preview-view,
+.theme-dark .dashboard-sr.markdown-source-view {
+  background-image: linear-gradient(180deg, rgba(6, 6, 8, 0.42), rgba(6, 6, 8, 0.64)), var(--rg-backdrop-session);
+}
+/* Light mode never shows a backdrop photo, even if one is set: a dark,
+   moody photo under a light overlay just washes out to a muddy gray-
+   brown haze that fights the parchment card color. */
+.theme-light .dashboard-wb .markdown-preview-view,
+.theme-light .dashboard-wb .markdown-source-view,
+.theme-light .dashboard-wb.markdown-preview-view,
+.theme-light .dashboard-wb.markdown-source-view,
+.theme-light .dashboard-sr .markdown-preview-view,
+.theme-light .dashboard-sr .markdown-source-view,
+.theme-light .dashboard-sr.markdown-preview-view,
+.theme-light .dashboard-sr.markdown-source-view {
+  background-image: none;
+}
+
+.dashboard-wb .inline-title,
+.dashboard-sr .inline-title {
+  font-family: var(--rg-font-display);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  color: var(--rg-accent-gold-bright);
+}
+/* .inline-title and .metadata-container are NOT themselves direct
+   children of the grid container -- both are nested inside a
+   `.mod-header.mod-ui` wrapper div, which IS the actual grid item.
+   grid-column only affects an element that's a direct child of a grid
+   container, so setting it on .inline-title/.metadata-container
+   directly is a silent no-op; the title just stays wherever auto-
+   placement puts the wrapper. Target the real grid item, .mod-header,
+   and reorder its two children (title, Properties) via flexbox `order`
+   instead of grid `order`. */
+.dashboard-wb .mod-header,
+.dashboard-sr .mod-header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-wb .mod-header .metadata-container,
+.dashboard-sr .mod-header .metadata-container {
+  order: 0;
+}
+.dashboard-wb .mod-header .inline-title,
+.dashboard-sr .mod-header .inline-title {
+  order: 1;
+}
+
+/* Session-Running gets the crimson accent instead of gold. Custom
+   properties resolve per-element using the nearest inherited value, so
+   redefining --rg-accent-gold(-bright) here correctly re-colors every
+   rule that already reads it (links, hr divider, --interactive-accent)
+   for anything inside .dashboard-sr, without touching the Five Labels
+   callout colors above (those use hardcoded RGB triplets on purpose --
+   Canon stays gold everywhere, it's a semantic label, not a mode accent). */
+.dashboard-sr {
+  --rg-accent-gold: var(--rg-accent-crimson);
+  --rg-accent-gold-bright: var(--rg-accent-crimson-bright);
+  --interactive-accent: var(--rg-accent-crimson);
+  --interactive-accent-hover: var(--rg-accent-crimson-bright);
+  --text-accent: var(--rg-accent-crimson-bright);
+  --text-accent-hover: var(--rg-accent-crimson);
+}
+
+/* Glass-card treatment: Dataview's real query-block wrapper class, plus
+   a reusable .rg-glass class for any hand-authored block that needs the
+   same look. Only active inside a dashboard note. */
+.dashboard-wb .block-language-dataview,
+.dashboard-wb .block-language-dataviewjs,
+.dashboard-wb .rg-glass,
+.dashboard-sr .block-language-dataview,
+.dashboard-sr .block-language-dataviewjs,
+.dashboard-sr .rg-glass {
+  background: rgba(13, 13, 16, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--rg-border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+.theme-light .dashboard-wb .block-language-dataview,
+.theme-light .dashboard-wb .block-language-dataviewjs,
+.theme-light .dashboard-wb .rg-glass,
+.theme-light .dashboard-sr .block-language-dataview,
+.theme-light .dashboard-sr .block-language-dataviewjs,
+.theme-light .dashboard-sr .rg-glass {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* ====================================================================
+   Dashboard card grid. Raw HTML <div class="rg-card"> wrappers around a
+   widget don't work in Obsidian: CommonMark's "blank line ends an HTML
+   block" rule doesn't make real markdown (headings, fenced code) render
+   as DOM children of that div the way it would in a browser -- each
+   HTML block renders as its own disconnected fragment inserted into the
+   preview DOM, not a continuously-nested tree, so the div renders as an
+   empty floating box while its intended content falls back to plain
+   full-width flow completely outside it.
+
+   Callouts are Obsidian's real native nesting mechanism instead -- a
+   callout's blockquote-continuation body genuinely is a DOM child of
+   the callout element, and fenced code blocks (dataviewjs, dice,
+   calendarium, button) all render correctly nested inside one. Two
+   callout types drive the grid: `[!card]` (half-width, pairs with
+   another card) and `[!cardfull]` (spans both grid columns) -- the
+   callout's own title bar IS the card's gold/crimson header, no
+   separate markdown heading needed inside.
+
+   3 equal columns, every card a fixed uniform size. */
+.dashboard-wb .markdown-preview-sizer,
+.dashboard-sr .markdown-preview-sizer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  align-content: start;
+}
+.dashboard-wb .metadata-container,
+.dashboard-sr .metadata-container {
+  grid-column: 1 / -1;
+}
+/* Obsidian renders a hidden raw-frontmatter block, `.el-pre.mod-
+   frontmatter`, as a real DOM sibling among the note's top-level
+   children -- its own <pre> is display:none, but the wrapper div
+   isn't, so it still counts as one real (invisible) grid item, eating
+   a cell and shifting every card after it by one slot. It has no
+   visible content to lose, so removing it from layout entirely is
+   safe. */
+.dashboard-wb .mod-frontmatter,
+.dashboard-sr .mod-frontmatter {
+  display: none;
+}
+/* If a dashboard's card count doesn't divide evenly by 3, the selector
+   below spans the last card full-width instead of leaving a partially-
+   filled row. Obsidian wraps each top-level callout in its own
+   .el-div, and that div (not the .callout itself) is the actual direct
+   child of .markdown-preview-sizer, the grid container -- grid-column
+   only affects direct grid children, so it has to target .el-div.
+   :has() is used instead of :last-child because a trailing .mod-footer
+   sibling means none of the .el-div wrappers are actually :last-child;
+   :has() selects the .el-div that contains a card callout AND has no
+   following .el-div sibling, which is correct regardless of what
+   non-.el-div elements come after it. */
+.dashboard-wb .markdown-preview-sizer > .el-div:has(> .callout[data-callout="card"]):not(:has(~ .el-div)) {
+  grid-column: 1 / -1;
+}
+/* Cards sit directly on the photo backdrop with just a tinted
+   background, no glass-blur effect. */
+.dashboard-wb .callout[data-callout="card"],
+.dashboard-sr .callout[data-callout="card"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--rg-border);
+  border-radius: 8px;
+  margin: 0;
+  background: rgba(13, 13, 16, 0.6);
+}
+.canvas-sr .callout[data-callout="card"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--rg-border);
+  border-radius: 8px;
+  margin: 0;
+  background: rgba(13, 13, 16, 0.16);
+}
+.theme-light .dashboard-wb .callout[data-callout="card"],
+.theme-light .dashboard-sr .callout[data-callout="card"] {
+  background: rgba(255, 255, 255, 0.72);
+}
+.theme-light .canvas-sr .callout[data-callout="card"] {
+  background: rgba(255, 255, 255, 0.2);
+}
+/* A canvas node container resizes correctly in both width and height
+   when dragged (native Canvas behavior), but the embedded callout only
+   stretches to fill available WIDTH by default -- it sits at its
+   natural content height inside a taller box instead of growing to
+   fill it. Chaining height:100% down the standard Obsidian embed DOM
+   from a canvas node to the rendered callout fixes this -- each link
+   in .markdown-embed > .markdown-embed-content > .markdown-preview-
+   view > .markdown-preview-sizer > .markdown-preview-section > .el-div
+   > .callout is a block element that only takes its content's height
+   by default, so height:100% has to be chained through every link or
+   it breaks partway down. */
+.canvas-sr .canvas-node-content,
+.canvas-sr .markdown-embed,
+.canvas-sr .markdown-embed-content,
+.canvas-sr .markdown-preview-view,
+.canvas-sr .markdown-preview-sizer,
+.canvas-sr .markdown-preview-section {
+  height: 100%;
+}
+.canvas-sr .markdown-preview-sizer > .el-div:has(> .callout[data-callout="card"]) {
+  height: 100%;
+}
+.canvas-sr .callout[data-callout="card"] {
+  height: 100%;
+  box-sizing: border-box;
+}
+/* Avoid container-type:size on .canvas-node or .canvas-node-container:
+   it breaks Obsidian's own Canvas virtualization, so cards fall back to
+   their raw placeholder text (the block reference label, e.g. "Dashboard
+   Session Running > ^tonightsnpcs") instead of rendering the actual
+   embedded content. container-type:size implies contain:size/layout/
+   style, which interferes with whatever Obsidian's Canvas uses
+   internally (ResizeObserver/IntersectionObserver against the real
+   node) to decide when to swap a node from placeholder to fully-
+   rendered embed. container-type:inline-size (width axis only) is
+   safe, since it leaves height/block-size in normal flow. */
+/* Crimson card variant, scoped to the callout itself via metadata
+   (`[!card|crimson]`), not an ancestor class -- so it still applies
+   when this exact callout renders inside a Canvas embed. A Canvas
+   file-embed does not carry the source note's cssclasses down into the
+   embedded content (confirmed via dev-tools DOM inspection -- no
+   reachable hook for "which file is this embed from" exists anywhere
+   in a canvas node's rendered subtree). Session Running's cards use
+   this so they read crimson in both the dashboard note and its Canvas
+   widget-board, without needing `.dashboard-sr` to reach the embed. */
+.callout[data-callout="card"][data-callout-metadata~="crimson"] {
+  --rg-accent-gold: var(--rg-accent-crimson);
+  --rg-accent-gold-bright: var(--rg-accent-crimson-bright);
+  --interactive-accent: var(--rg-accent-crimson);
+  --interactive-accent-hover: var(--rg-accent-crimson-bright);
+  --text-accent: var(--rg-accent-crimson-bright);
+  --text-accent-hover: var(--rg-accent-crimson);
+}
+.dashboard-wb .callout[data-callout="card"] .callout-icon,
+.dashboard-sr .callout[data-callout="card"] .callout-icon {
+  display: none;
+}
+/* Title text color forced (!important) since Obsidian's own base
+   callout CSS sets an explicit color on this element via
+   rgb(var(--callout-color)) at matching specificity -- easier to just
+   win outright than fight the RGB-triplet convention for a value that's
+   already a hex custom property (--rg-accent-gold-bright), and this is
+   a narrow, single-purpose override, not a broad app-wide !important. */
+.dashboard-wb .callout[data-callout="card"] .callout-title-inner,
+.dashboard-sr .callout[data-callout="card"] .callout-title-inner {
+  font-family: var(--rg-font-display);
+  font-size: 1.15rem;
+  color: var(--rg-accent-gold-bright) !important;
+}
+/* Nested dataviewjs/dataview blocks don't get their own separate glass
+   panel once inside a card callout -- the callout itself is the single
+   visual card now, content renders flush inside it. */
+.dashboard-wb .callout[data-callout="card"] .block-language-dataview,
+.dashboard-wb .callout[data-callout="card"] .block-language-dataviewjs,
+.dashboard-sr .callout[data-callout="card"] .block-language-dataview,
+.dashboard-sr .callout[data-callout="card"] .block-language-dataviewjs {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none;
+  padding: 0;
+}
+/* Every card is a fixed, equal size: no half/full-width distinction, no
+   content-driven height. Title bar stays its natural height; content
+   area fills the rest and scrolls internally if it overflows. Without
+   this, each row's height comes from its tallest cell's CONTENT
+   (calendar, long NPC list, data tables), which no amount of gap/
+   padding tightening can fix -- a fixed card height makes total page
+   height fully predictable: N rows x height + gap, not content-
+   dependent. Pick a height tall enough for your densest card content
+   (a die-roller button grid or a calendar month view, for example)
+   to avoid internal scrolling; 400px works well for typical dashboard
+   widgets. */
+.dashboard-wb .callout[data-callout="card"],
+.dashboard-sr .callout[data-callout="card"] {
+  height: 400px;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-wb .callout[data-callout="card"] .callout-title,
+.dashboard-sr .callout[data-callout="card"] .callout-title {
+  flex: 0 0 auto;
+}
+.dashboard-wb .callout[data-callout="card"] .callout-content,
+.dashboard-sr .callout[data-callout="card"] .callout-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  max-height: none;
+}
+
+/* ---- Frontmatter Properties panel (Obsidian's native --metadata-*
+   elements, top of every note). Neutral card look, not per-value color --
+   CSS can't read a property's actual value to conditionally recolor a
+   pill (that needs DataviewJS, which the dashboard queries below use for
+   the semantic .rg-pill-* colors). This panel styling is the same on
+   every note, dashboards included. ---- */
+.metadata-container {
+  border: 1px solid var(--rg-border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  background: var(--background-secondary);
+}
+.metadata-property-key {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.metadata-property-value {
+  font-size: 0.875rem;
+}
+.multi-select-pill {
+  background: var(--background-secondary-alt);
+  border: 1px solid var(--rg-border);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  padding: 0.05rem 0.55rem;
+}
+
+/* ---- Reusable pill/tag foundation for Dataview/DataviewJS dashboard
+   widgets. DataviewJS can read a row's actual field value and apply the
+   matching class in generated HTML (e.g. `.rg-pill-alive` for an NPC
+   whose status is "alive"), which plain Dataview/Properties CSS can't
+   do. Colors follow one consistent semantic family: alive/confirmed
+   share a color, canon uses the theme accent (which itself follows
+   whatever mode-specific accent is active, e.g. crimson in a
+   Session-Running-style dashboard), deceased/dm-only/unknown share an
+   "uncertain" violet-grey family, urgent is the checklist/blocking
+   color. ---- */
+.rg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.rg-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.rg-pill-alive,
+.rg-pill-gospel {
+  color: rgb(89, 194, 122);
+  background: rgba(89, 194, 122, 0.16);
+}
+.theme-light .rg-pill-alive,
+.theme-light .rg-pill-gospel {
+  color: rgb(31, 154, 79);
+  background: rgba(31, 154, 79, 0.14);
+}
+.rg-pill-canon {
+  color: var(--rg-accent-gold-bright);
+  background: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
+}
+.rg-pill-dm-only,
+.rg-pill-unknown {
+  color: rgb(157, 127, 224);
+  background: rgba(157, 127, 224, 0.16);
+}
+.theme-light .rg-pill-dm-only,
+.theme-light .rg-pill-unknown {
+  color: rgb(116, 85, 201);
+  background: rgba(116, 85, 201, 0.14);
+}
+.rg-pill-deceased {
+  color: rgb(139, 143, 151);
+  background: rgba(139, 143, 151, 0.18);
+}
+.theme-light .rg-pill-deceased {
+  color: rgb(107, 111, 118);
+  background: rgba(107, 111, 118, 0.16);
+}
+.rg-pill-urgent {
+  color: rgb(255, 122, 61);
+  background: rgba(255, 122, 61, 0.16);
+}
+.theme-light .rg-pill-urgent {
+  color: rgb(216, 90, 31);
+  background: rgba(216, 90, 31, 0.14);
+}
+.rg-pill-tracker {
+  color: var(--text-muted);
+  background: var(--background-secondary-alt);
+}
+
+/* ---- Table polish: numeric columns (HP/AC/CR, session numbers, gp
+   totals) line up cleanly instead of ragged proportional digits. Applies
+   vault-wide -- stat blocks and trackers benefit same as dashboards. ---- */
+.markdown-rendered table {
+  font-variant-numeric: tabular-nums;
+}
+.markdown-rendered th {
+  color: var(--rg-accent-gold-bright);
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Table theming, vault-wide. Setting a raw background-color directly on
+   .markdown-rendered th fights Obsidian's own table rendering and
+   produces an inconsistent/"alternating" header instead of a clean
+   solid band -- Obsidian ships real native table tokens for exactly
+   this (--table-header-background, --table-row-alt-background,
+   --table-row-background-hover, --table-border-color) and themes are
+   expected to set those rather than override th/td directly. Covers a
+   solid gold header band, alternating body-row zebra striping, visible
+   borders between rows, and a gold row-hover highlight. */
+.theme-dark {
+  --table-header-background: color-mix(in srgb, var(--rg-accent-gold) 14%, var(--rg-surface));
+  --table-header-background-hover: color-mix(in srgb, var(--rg-accent-gold) 20%, var(--rg-surface));
+  --table-row-alt-background: rgba(255, 255, 255, 0.045);
+  --table-row-background-hover: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
+  --table-row-alt-background-hover: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
+  --table-border-color: var(--rg-border);
+}
+.theme-light {
+  --table-header-background: color-mix(in srgb, var(--rg-accent-gold) 14%, var(--rg-surface));
+  --table-header-background-hover: color-mix(in srgb, var(--rg-accent-gold) 20%, var(--rg-surface));
+  --table-row-alt-background: rgba(0, 0, 0, 0.035);
+  --table-row-background-hover: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
+  --table-row-alt-background-hover: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
+  --table-border-color: var(--rg-border);
+}
+.markdown-rendered th {
+  border-bottom: 2px solid var(--rg-accent-gold);
+}
+/* No vertical column dividers, horizontal row lines only. Explicitly
+   suppressed rather than assumed absent, since Obsidian's default
+   table CSS may apply its own left/right cell borders that
+   --table-border-color alone doesn't control. */
+.markdown-rendered td,
+.markdown-rendered th {
+  border-left: none;
+  border-right: none;
+}
+
+/* ====================================================================
+   App chrome: Ribbon + status bar. Vault-wide, not dashboard-scoped --
+   these bars are always visible regardless of which note is open, same
+   treatment as the base typography/callout work above. Real Obsidian
+   classes (.workspace-ribbon, .status-bar), targeted with this theme's
+   own --rg-* tokens.
+   ==================================================================== */
+.workspace-ribbon {
+  background-color: var(--rg-surface);
+  border-right: 1px solid var(--rg-border);
+}
+.workspace-ribbon .side-dock-ribbon-action {
+  color: var(--rg-accent-gold-bright) !important;
+}
+.workspace-ribbon .side-dock-ribbon-action:hover {
+  color: var(--rg-accent-gold-bright);
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 12%, transparent);
+}
+.workspace-ribbon .side-dock-ribbon-action.is-active {
+  color: var(--rg-accent-gold-bright);
+}
+
+.status-bar {
+  background-color: var(--rg-surface);
+  border-top: 1px solid var(--rg-border);
+  color: var(--rg-text-muted);
+  font-size: 0.75rem;
+}
+.status-bar-item:hover {
+  color: var(--rg-accent-gold-bright);
+}
+
+/* ---- Tab bar ----
+   .mod-root prefix matters here: Obsidian's own base CSS targets tabs
+   via a .mod-root/.mod-left-split-prefixed selector, which has higher
+   specificity than a bare .workspace-tab-header rule and silently wins
+   over it otherwise. */
+.mod-root .workspace-tab-header-container {
+  background-color: var(--rg-surface);
+  border-bottom: 1px solid var(--rg-border);
+}
+.mod-root .workspace-tab-header {
+  color: var(--rg-text-muted);
+}
+.mod-root .workspace-tab-header:not(.is-active):hover,
+.mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
+.mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
+  color: var(--rg-accent-gold-bright) !important;
+}
+.mod-root .workspace-tab-header.is-active {
+  color: var(--rg-text);
+  box-shadow: inset 0 -2px 0 0 var(--rg-accent-gold-bright);
+}
+.mod-root .workspace-tab-header-inner-title {
+  font-family: var(--rg-font-display);
+}
+
+/* ---- Left sidebar / file explorer ----
+   Repeated-class specificity boost (.is-active.is-active) on the
+   active/hover states, avoiding the same base-CSS-specificity fight the
+   tab bar needed .mod-root for. */
+.mod-left-split {
+  background-color: var(--rg-surface);
+}
+.nav-folder-title,
+.nav-file-title {
+  color: var(--rg-text-muted);
+}
+.nav-folder-title.nav-folder-title:hover,
+.nav-file-title.nav-file-title:hover {
+  color: var(--rg-accent-gold-bright) !important;
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 10%, transparent);
+}
+.nav-file-title.is-active.is-active {
+  color: var(--rg-accent-gold-bright);
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 14%, transparent);
+}
+.nav-folder-title.is-active.is-active {
+  color: var(--rg-accent-gold-bright);
+}
+
+/* ---- Modals/search: selected-item highlight ----
+   Command palette, quick switcher, and other suggestion lists all share
+   this one class for the currently-highlighted row. Repeated-class
+   specificity boost + !important, since this kind of "selected/active
+   state" rule tends to lose to Obsidian's own base CSS otherwise. */
+.suggestion-item.is-selected.is-selected {
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 18%, transparent) !important;
+  color: var(--rg-accent-gold-bright) !important;
+}
+
+/* ====================================================================
+   Nav pane full redesign. Depth-based neutral layering: no per-folder
+   semantic colors, just subtle tonal steps by nesting depth, gold
+   reserved for hover/active only. Covers the sidebar's own workspace-
+   header tab strip (left AND right, not just the main tab bar), the
+   nav toolbar above the file tree, and depth layering for folders with
+   a pure CSS technique -- no folder-coloring plugin needed.
+   ==================================================================== */
+
+/* ---- Workspace headers, both sidebars (the tab strip switching
+   between File Explorer / Search / Bookmarks views) -- same treatment
+   as the main .mod-root tab bar, just extended to the panes that
+   selector deliberately excluded. ---- */
+.mod-left-split .workspace-tab-header-container,
+.mod-right-split .workspace-tab-header-container {
+  background-color: var(--rg-surface);
+  border-bottom: 1px solid var(--rg-border);
+}
+.mod-left-split .workspace-tab-header,
+.mod-right-split .workspace-tab-header {
+  color: var(--rg-text-muted);
+}
+.mod-left-split .workspace-tab-header:not(.is-active):hover,
+.mod-right-split .workspace-tab-header:not(.is-active):hover {
+  color: var(--rg-accent-gold-bright) !important;
+}
+.mod-left-split .workspace-tab-header.is-active,
+.mod-right-split .workspace-tab-header.is-active {
+  color: var(--rg-accent-gold-bright);
+  box-shadow: inset 0 -2px 0 0 var(--rg-accent-gold-bright);
+}
+
+/* ---- Nav toolbar (new note / new folder / sort / collapse-all icons
+   above the file tree) -- same surface/muted/gold-hover language as the
+   ribbon and status bar. ---- */
+.nav-header {
+  background-color: var(--rg-surface);
+  border-bottom: 1px solid var(--rg-border);
+}
+.nav-header .clickable-icon {
+  color: var(--rg-accent-gold-bright);
+}
+.nav-header .clickable-icon:hover {
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 12%, transparent);
+}
+
+/* ---- Depth-based neutral layering: a single subtle tint on
+   .nav-folder-children compounds naturally as folders nest deeper,
+   since each nested folder's own .nav-folder-children sits INSIDE its
+   parent's -- real visual depth with zero per-depth selectors. ---- */
+.nav-folder-children {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+.theme-light .nav-folder-children {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* ---- Folder tree icon/text refinement ----
+   Reuses the note-divider sparkle glyph as the file/folder icon, with
+   zero bundled-icon-font dependency, plus gold native indentation
+   guides and bold body-font tree text. ---- */
+
+/* Native indentation guide lines -- Obsidian ships these as a real
+   custom property, no hand-built borders needed. */
+.theme-dark { --nav-indentation-guide-color: var(--rg-accent-gold); }
+.theme-light { --nav-indentation-guide-color: var(--rg-accent-gold); }
+
+/* Folder/file name text: bold, same font as note body. */
+.nav-folder-title-content,
+.nav-file-title-content {
+  font-family: var(--rg-font-body);
+  font-weight: 600;
+}
+
+/* Folder icon. Muted at rest; brightens to --rg-accent-gold when the
+   folder actually contains the currently-open note (:has() matching a
+   descendant .nav-file-title.is-active anywhere inside it, at any
+   depth -- every ancestor folder up the path lights up, not just an
+   expanded-but-otherwise-unrelated folder) and to --rg-accent-gold-
+   bright on hover/the active folder -- matching the existing hover/
+   active tiers used everywhere else. */
+.nav-folder-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  flex-shrink: 0;
+  background-color: var(--rg-text-muted);
+  -webkit-mask-image: var(--rg-sparkle-mask);
+  mask-image: var(--rg-sparkle-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.nav-folder:has(.nav-file-title.is-active) > .nav-folder-title .nav-folder-title-content::before {
+  background-color: var(--rg-accent-gold);
+}
+.nav-folder-title:hover .nav-folder-title-content::before,
+.nav-folder-title.is-active.is-active .nav-folder-title-content::before {
+  background-color: var(--rg-accent-gold-bright) !important;
+}
+
+/* File icon. Tracks currentColor, so it automatically follows the
+   existing muted/hover/active text-color rules with no extra states
+   to maintain. Candle-flame shape, distinct from the folder sparkle,
+   so loose notes aren't visually identical to folders. */
+.nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-image: var(--rg-flame-mask);
+  mask-image: var(--rg-flame-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Chevron (expand/collapse indicator) removed -- the folder icon alone
+   (still clickable to expand/collapse the row) carries the row, no
+   separate directional glyph. Three selector variants, since different
+   Obsidian versions/configs render this element under different
+   classes. */
+.nav-folder-collapse-indicator,
+.tree-item-icon.collapse-icon,
+.tree-item-icon.nav-folder-collapse-indicator {
+  display: none;
+}
+
+/* ---- Bottom-left footer row (vault switcher + help/settings icons) --
+   same surface/gold-icon language as the nav toolbar above the file
+   tree. ---- */
+.workspace-sidedock-vault-profile {
+  background-color: var(--rg-surface);
+  border-top: 1px solid var(--rg-border);
+}
+.workspace-drawer-vault-switcher-icon,
+.workspace-drawer-vault-name,
+.workspace-drawer-vault-actions .clickable-icon {
+  color: var(--rg-accent-gold-bright);
+}
+.workspace-drawer-vault-switcher:hover,
+.workspace-drawer-vault-actions .clickable-icon:hover {
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 12%, transparent);
+}
+
+/* ====================================================================
+   Canvas theming. Canvas nodes don't inherit .dashboard-wb-scoped
+   styling (an embedded file's own cssclasses don't propagate into
+   Canvas's node chrome), and Canvas reads its own separate token set
+   (--canvas-background, --canvas-color) rather than
+   --background-primary/-secondary, so those need setting explicitly or
+   nodes fall back to Obsidian's default blue-gray tint instead of the
+   parchment/dark-surface look.
+   ==================================================================== */
+.theme-dark {
+  /* A CSS gradient in --canvas-background silently fails to render:
+     Obsidian paints this via the HTML5 <canvas> 2D API (JS reading the
+     custom property as a plain fillStyle color string), which accepts
+     a solid color but not gradient syntax. Solid warm umber-charcoal
+     base + the gold dot-grid, both solid colors. */
+  --canvas-background: #17110c;
+  --canvas-dot-pattern: rgba(240, 178, 58, 0.35);
+  --canvas-color: 240, 178, 58;
+  --canvas-color-opacity: 0.05;
+}
+.theme-light {
+  --canvas-background: var(--rg-ground);
+  --canvas-color: 156, 111, 24;
+  --canvas-color-opacity: 0.05;
+}
+.canvas-node-container {
+  background-color: var(--rg-surface);
+  border: 1px solid var(--rg-border);
+}
+.canvas-node-container:hover {
+  border-color: var(--rg-accent-gold);
+}
+/* Crimson node border, keyed off the same crimson-metadata card inside
+   it -- .canvas-node-container is a real ancestor of the embedded
+   callout (same branch, unlike the tab-header/file-path problem), so
+   :has() reaches it reliably. */
+.canvas-node-container:has(.callout[data-callout-metadata~="crimson"]) {
+  border-color: var(--rg-accent-crimson);
+}
+.canvas-node-container:has(.callout[data-callout-metadata~="crimson"]):hover {
+  border-color: var(--rg-accent-crimson-bright);
+}
+/* .canvas-node-container is a true ancestor of the embedded callout
+   (unlike the tab-header/file-path case), so a backdrop set here sits
+   behind the content and fills the card edge-to-edge, border included.
+   The callout on top keeps a glass background (see the dashboard glass
+   rule) so its own text stays legible over a photo instead of hiding
+   it under an opaque fill. */
+.theme-dark .canvas-sr .canvas-node-container:has(.callout[data-callout-metadata~="crimson"]) {
+  background-image: var(--rg-backdrop-canvas-card);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.canvas-control-item {
+  background-color: var(--rg-surface-alt);
+}
+.canvas-control-group,
+.canvas-control-item {
+  border-color: var(--rg-border);
+}
+/* Icon color for the right-edge zoom/undo/settings column: border and
+   background already pick up gold from the rules above, but the SVG
+   icons inside need an explicit color. */
+.canvas-control-item svg {
+  color: var(--rg-accent-gold-bright);
+}
+.canvas-control-item:hover {
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 14%, var(--rg-surface-alt));
+}
+.canvas-card-menu {
+  background-color: var(--rg-surface);
+  border: 1px solid var(--rg-border);
+}
+
+/* Unscoped [!card] fallback. [!card] is a custom callout type, styled
+   inside .dashboard-wb/.dashboard-sr scope above. Outside that scope --
+   Canvas embeds, or any other context -- Obsidian falls back to its
+   default blue "note" callout styling. This rule gives [!card] a sane
+   non-blue default anywhere it appears; the more specific
+   .dashboard-wb/.dashboard-sr rules above still win there via
+   specificity, so the full glass/photo dashboard look is unaffected. */
+.callout[data-callout="card"] {
+  background: var(--rg-surface-alt);
+  border: 1px solid var(--rg-border);
+  border-radius: 8px;
+}
+.callout[data-callout="card"] .callout-icon {
+  display: none;
+}
+.callout[data-callout="card"] .callout-title-inner {
+  font-family: var(--rg-font-display);
+  font-size: 1.15rem;
+  color: var(--rg-accent-gold-bright) !important;
+}
+
+/* ====================================================================
+   Editing Toolbar plugin support. This bar (text formatting + whatever
+   extra command buttons are configured) is a community plugin, not
+   core Canvas. Every aesthetic mode it ships already inherits
+   background/border from this theme's own tokens
+   (--background-primary-alt, --background-secondary, --background-
+   modifier-border), so only icon color needs an explicit gold push,
+   plus the plugin's own exposed variables for its "Custom Aesthetic"
+   mode specifically.
+   ==================================================================== */
+:root {
+  --editing-toolbar-background-color: var(--rg-surface-alt);
+  --editing-toolbar-icon-color: var(--rg-accent-gold-bright);
+}
+:is(#editingToolbarModalBar, #editingToolbarPopoverBar) svg {
+  color: var(--rg-accent-gold-bright);
+}
+
+/* ====================================================================
+   Fantasy Statblocks plugin support. This plugin renders ```statblock```
+   code fences, not callouts, and ships its own full theming API
+   (--statblock-* custom properties) which themes are expected to
+   override rather than fighting its internal DOM directly -- same
+   load-order convention (theme CSS after plugin CSS) relied on
+   elsewhere in this file. Only the outer frame/accent pieces are
+   touched here; the plugin's own internal layout (ability score grid,
+   HP bar, etc.) is left alone.
+   ==================================================================== */
+.theme-dark {
+  --statblock-background-color: var(--rg-surface);
+  --statblock-primary-color: var(--rg-accent-gold-bright);
+  --statblock-rule-color: var(--rg-accent-gold);
+  --statblock-bar-color: var(--rg-accent-gold);
+  --statblock-border-color: var(--rg-border);
+  --statblock-box-shadow-color: var(--rg-accent-gold);
+  --statblock-box-shadow-x-offset: 0;
+  --statblock-box-shadow-y-offset: 0;
+  --statblock-box-shadow-blur: 1em;
+  --statblock-font-color: var(--rg-text);
+  --statblock-heading-font-color: var(--rg-accent-gold-bright);
+  --statblock-heading-font: var(--rg-font-display);
+  --statblock-property-font-color: var(--rg-text);
+  --statblock-property-name-font-color: var(--rg-accent-gold-bright);
+  --statblock-section-heading-font-color: var(--rg-accent-gold-bright);
+  --statblock-section-heading-border-color: var(--rg-accent-gold);
+  --statblock-image-border-color: var(--rg-accent-gold);
+}
+.theme-light {
+  --statblock-background-color: var(--rg-surface);
+  --statblock-primary-color: var(--rg-accent-gold);
+  --statblock-rule-color: var(--rg-accent-gold);
+  --statblock-bar-color: var(--rg-accent-gold);
+  --statblock-border-color: var(--rg-border);
+  --statblock-box-shadow-color: var(--rg-accent-gold);
+  --statblock-box-shadow-x-offset: 0;
+  --statblock-box-shadow-y-offset: 0;
+  --statblock-box-shadow-blur: 1em;
+  --statblock-font-color: var(--rg-text);
+  --statblock-heading-font-color: var(--rg-accent-gold);
+  --statblock-heading-font: var(--rg-font-display);
+  --statblock-property-font-color: var(--rg-text);
+  --statblock-property-name-font-color: var(--rg-accent-gold);
+  --statblock-section-heading-font-color: var(--rg-accent-gold);
+  --statblock-section-heading-border-color: var(--rg-accent-gold);
+  --statblock-image-border-color: var(--rg-accent-gold);
+}
+
+/* ====================================================================
+   Wiki-style floating infobox. This [!infobox] callout mechanism is
+   ported from ITS Theme (see this repo's README credits), mapped from
+   ITS's own tokens (--note, --outer-bar, --table, --hr) to Rathgar's
+   equivalents. The mechanism: the callout's own title/icon are hidden
+   entirely, and the visible "name banner" is just a markdown heading
+   rendered INSIDE the callout content, given its own centered/banded
+   treatment here -- this automatically wins over the vault-wide
+   heading-underline rule via specificity (2 classes + attribute beats
+   1 class + tag), no separate suppression variables needed.
+   ==================================================================== */
+.callout.callout[data-callout~="infobox"] {
+  background: var(--rg-surface);
+  border: 1px solid var(--rg-border);
+  border-radius: 8px;
+  box-shadow: none;
+  width: auto;
+  max-width: 300px;
+  float: right;
+  margin: 0 0 12px 12px;
+  padding: 0;
+}
+/* No clearfix on the infobox's own .el-div: overflow:auto there doesn't
+   just clearfix it, it fully CLIPS the float within that tiny wrapper,
+   which is exactly why nothing could ever sit beside it (later siblings
+   render below where the wrapper ends, not beside the float itself). */
+.callout.callout[data-callout~="infobox"] > .callout-title {
+  display: none;
+}
+.callout.callout[data-callout~="infobox"] > .callout-content {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.callout.callout[data-callout~="infobox"] .callout-content > :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--rg-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+  padding: 8px;
+  color: var(--rg-accent-gold-bright);
+  background: var(--rg-surface-alt);
+  border-bottom: 2px solid var(--rg-accent-gold);
+}
+.callout.callout[data-callout~="infobox"] .internal-embed,
+.callout.callout[data-callout~="infobox"] img {
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+}
+.callout.callout[data-callout~="infobox"] table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.callout.callout[data-callout~="infobox"] table td,
+.callout.callout[data-callout~="infobox"] table th {
+  padding: 5px 8px;
+  white-space: pre-wrap;
+}
+.callout.callout[data-callout~="infobox"] table {
+  margin: 0;
+}
+/* The blanket margin:0 above crushes prose paragraphs together with
+   zero breathing room -- fine for table-only infobox content, unreadable
+   for denser prose. Tables stay flush (rule above); paragraphs get real
+   spacing back. */
+.callout.callout[data-callout~="infobox"] p {
+  margin: 0 0 0.8em;
+}
+.callout.callout[data-callout~="infobox"] p:last-child {
+  margin-bottom: 0;
+}
+.callout.callout[data-callout~="infobox"][data-callout-metadata~="left"] {
+  float: left;
+  margin: 0 12px 12px 0;
+}
+/* [!infobox|wide] variant, ported from ITS Theme's own wfull metadata
+   pattern (float:unset, width:100%, max-width:100%). For content too
+   dense for the narrow 300px float (e.g. a long ability list) -- drops
+   the float entirely and centers as a readable card in the main flow
+   instead. max-width capped at 640px (not a literal 100%) for a sane
+   prose line length, centered via margin:auto.
+   clear:both on the callout itself does not work: the box still
+   renders beside a preceding float, cutting off heading text, because
+   Obsidian wraps this callout in its own .el-div, and THAT wrapper is
+   what participates in sibling-level float layout, not the callout
+   nested inside it. clear has to target the wrapper instead. */
+.markdown-rendered .el-div:has(> .callout[data-callout~="infobox"][data-callout-metadata~="wide"]) {
+  clear: both;
+  margin-bottom: 1.5rem;
+}
+.callout.callout[data-callout~="infobox"][data-callout-metadata~="wide"] {
+  float: none;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+
+/* ====================================================================
+   Die-shaped roll buttons: a single die-shaped surface per roll instead
+   of a separate text label + result number. Every inline `dice: XdY`
+   roll renders as `.dice-roller[data-dice="XdY"]` (the exact formula
+   text, verbatim) -- that attribute lives on the OUTER .dice-roller
+   wrapper, not the inner .dice-roller-button icon span, so the shape +
+   the attr()-driven label both have to live on .dice-roller itself, not
+   a child (a CSS ::before/::after can only read attr() from the element
+   it's attached to, never an ancestor's attribute from a descendant's
+   pseudo-element). Both the plugin's default icon (.dice-roller-button)
+   and its own formula-echo span are hidden; the shape becomes the
+   single visible surface. Before a roll: the shape shows the die
+   notation via `content: attr(data-dice)`. After a roll:
+   `.dice-roller-result` (real plugin output, untouched) is repositioned
+   to sit in that exact same spot instead of floating beside it, and the
+   attr() label is hidden via :has() so the two never show at once. */
+.dashboard-sr .callout[data-callout="card"] .dice-roller,
+.canvas-sr .callout[data-callout="card"] .dice-roller {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rg-accent-crimson);
+  margin: 0;
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller-button,
+.canvas-sr .callout[data-callout="card"] .dice-roller-button,
+.dashboard-sr .callout[data-callout="card"] .dice-roller-formula,
+.canvas-sr .callout[data-callout="card"] .dice-roller-formula {
+  display: none;
+}
+/* Always-visible gold label ABOVE the button, naming the die, separate
+   from the result that stays inside it. An attr(data-dice) ::after
+   pseudo-element on .dice-roller doesn't work here: clip-path clips an
+   element's ENTIRE rendered box, including any pseudo-element
+   positioned outside that box's own bounds, which a "float above" label
+   necessarily is -- that silently deletes the label on every die shape
+   using clip-path (everything except d6/d2, which use border-radius
+   instead and don't clip). A real markdown <span> written directly in
+   the table cell works instead of a CSS-generated pseudo-element, since
+   a real sibling element isn't subject to its neighbor's clip-path at
+   all. */
+.rg-die-label {
+  display: block;
+  color: var(--rg-accent-gold-bright);
+  font-family: var(--rg-font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 0.35rem;
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller::before,
+.canvas-sr .callout[data-callout="card"] .dice-roller::before {
+  content: attr(data-dice);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rg-text);
+  font-weight: 700;
+  font-family: var(--rg-font-display);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller:has(.dice-roller-result:not(:empty))::before,
+.canvas-sr .callout[data-callout="card"] .dice-roller:has(.dice-roller-result:not(:empty))::before {
+  display: none;
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller-result,
+.canvas-sr .callout[data-callout="card"] .dice-roller-result {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rg-text);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d4"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d4"] {
+  clip-path: polygon(50% 6%, 96% 94%, 4% 94%);
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d6"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d6"] {
+  border-radius: 6px;
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d8"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d8"] {
+  clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%);
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d10"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d10"],
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d12"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d12"],
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d100"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d100"] {
+  clip-path: polygon(50% 2%, 98% 38%, 80% 96%, 20% 96%, 2% 38%);
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d20"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d20"],
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="2d20"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="2d20"] {
+  clip-path: polygon(25% 2%, 75% 2%, 98% 50%, 75% 98%, 25% 98%, 2% 50%);
+}
+.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d2"],
+.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d2"] {
+  border-radius: 50%;
+}
+
+/* Strips all default table chrome from a die-roll button grid. Targeted
+   via :has(.dice-roller) so this only affects a table containing dice
+   rollers, anywhere it's embedded -- no metadata token or extra class
+   needed on the callout itself. Removes the default border/header-row/
+   zebra-stripe/underline look and lays the buttons out as a clean,
+   evenly-spaced grid instead, so it doesn't visually read as a table at
+   all. Row-hover is disabled by overriding Obsidian's own native table
+   tokens (--table-row-background-hover / --table-row-alt-background-
+   hover) scoped to just this table -- redefining a custom property here
+   only affects this table's descendants, the global tokens used by
+   every other table in the vault are untouched. A row-wide highlight
+   doesn't make sense once this reads as a button grid instead of a data
+   table (each row holds several unrelated dice, not one related
+   record). */
+.callout[data-callout="card"] table:has(.dice-roller) {
+  --table-row-background-hover: transparent;
+  --table-row-alt-background-hover: transparent;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 14px;
+  width: auto;
+  margin: 0 auto;
+}
+.callout[data-callout="card"] table:has(.dice-roller) thead {
+  display: none;
+}
+.callout[data-callout="card"] table:has(.dice-roller) td {
+  border: none;
+  background: transparent;
+  text-align: center;
+  padding: 0;
+}
+.callout[data-callout="card"] table:has(.dice-roller) tr:nth-child(even) {
+  background: transparent;
+}
+
+/* ====================================================================
+   Button-block grid layout -- for cards mixing a dataviewjs list with
+   several `​```button​``` ` blocks (e.g. a list of pending items plus a
+   row of quick-create buttons). The Buttons plugin wraps each rendered
+   button in `.block-language-button` (Obsidian's own
+   registerMarkdownCodeBlockProcessor naming convention -- same pattern
+   as `.block-language-dataviewjs`). Both render as direct children of
+   `.callout-content` -- no `.el-div` wrapper around them, unlike the
+   callout itself. Flexbox on the callout's own `.callout-content`
+   targets those block-language classes directly rather than relying on
+   nth-child math, which doesn't reliably map to "odd/even button." */
+.callout[data-callout="card"][data-callout-metadata~="buttons-grid"] > .callout-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: space-between;
+  height: 100%;
+}
+.callout[data-callout="card"][data-callout-metadata~="buttons-grid"] > .callout-content > .block-language-dataviewjs {
+  flex: 1 1 100%;
+}
+.callout[data-callout="card"][data-callout-metadata~="buttons-grid"] > .callout-content > .block-language-button {
+  flex: 1 1 0;
+}
+.callout[data-callout="card"][data-callout-metadata~="buttons-grid"] .block-language-button {
+  padding: 0;
+}
+.callout[data-callout="card"][data-callout-metadata~="buttons-grid"] .block-language-button button.button-default {
+  width: 100%;
+}
+
+/* Kanban board session/chapter divider cards -- a plain <span> class on
+   the divider's own markdown text, not a Kanban-plugin DOM selector, so
+   it works regardless of the plugin's internal card structure. */
+.rg-kanban-divider {
+  color: var(--rg-accent-gold-bright);
+  font-family: var(--rg-font-display);
+  letter-spacing: 0.06em;
+}
