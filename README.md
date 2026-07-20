@@ -51,17 +51,21 @@ The core CSS:
 ### Optional backdrop photos, your own
 
 Dashboard notes and Canvas cards support a full-bleed background photo
-behind a dark gradient overlay. TTRPG - Rathgar Gold ships with **no backdrop images
-at all.** See [`images/README.md`](images/README.md) for how to drop in
-your own and wire it up, either through the Style Settings plugin's
-settings pane or by hand-editing three lines in `theme.css`. Light mode
-never shows a backdrop, even if one is set: a dark, moody photo under a
-light overlay washes out to a muddy haze.
+behind a dark gradient overlay. TTRPG - Rathgar Gold ships with **no
+backdrop images at all** and never makes a network call to load one,
+matching the Community Themes rule that a theme can't load remote
+assets. Want your own? Edit `theme.css` directly and paste a base64
+`data:` URI into one of the `--rg-backdrop-*` variables. See
+[`images/README.md`](images/README.md) for the exact steps. It's not
+elegant, but it's local, offline, and it works. Light mode uses its own
+lighter overlay instead of the dark-mode gradient, so a backdrop set in
+light mode stays legible instead of washing out.
 
 ![Dashboard backdrop example](media/backdrop.jpg)
 
 The core CSS (`--rg-backdrop-session`/`--rg-backdrop-world` default to
-`none`, and light mode always forces `none`):
+`none`; light mode uses a lighter overlay tuned for legibility instead
+of reusing the dark-mode gradient):
 
 ```css
 .theme-dark .dashboard-sr .markdown-preview-view {
@@ -69,7 +73,8 @@ The core CSS (`--rg-backdrop-session`/`--rg-backdrop-world` default to
     var(--rg-backdrop-session);
 }
 .theme-light .dashboard-sr .markdown-preview-view {
-  background-image: none;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.72)),
+    var(--rg-backdrop-session);
 }
 ```
 
@@ -293,19 +298,6 @@ A working example lives in this repo's test setup if you want to open
 it directly rather than build one from scratch: see `Demo - World
 Building Dashboard.md` and `Demo - Session Dashboard.md`.
 
-## Style Settings support
-
-TTRPG - Rathgar Gold integrates with the
-[Style Settings](https://github.com/obsidian-community/obsidian-style-settings)
-plugin. With it installed, **Settings -> Style Settings -> TTRPG - Rathgar Gold**
-exposes text fields for each of the three backdrop slots (session
-dashboard, world-building dashboard, Canvas card). Paste a `url(...)`
-value pointing at an image you've dropped into this theme's `images/`
-folder, or any web URL. No Style Settings? Edit `theme.css` directly
-instead; the theme works fine either way. See
-[`images/README.md`](images/README.md) for the full walkthrough and
-recommended image sizing.
-
 ## Installation
 
 **From Obsidian (once published):** Settings -> Appearance -> Themes ->
@@ -330,7 +322,6 @@ special treatment beyond default styling.
 | [Buttons](https://github.com/shabegom/buttons) | shabegom | Flex-row layout inside dashboard cards |
 | [Kanban](https://github.com/mgmeyers/obsidian-kanban) | mgmeyers | Themed session/chapter divider cards |
 | [Editing Toolbar](https://github.com/PKM-er/obsidian-editing-toolbar) | Cuman | Gold icon/background theming for its Custom Aesthetic mode |
-| [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) | mgmeyers / community | Settings-pane control over backdrop images |
 
 TTRPG - Rathgar Gold's own CSS replaces the need for a folder-coloring plugin like
 File Color with a pure-CSS depth-based layering technique. Nothing to
@@ -366,7 +357,6 @@ name:
 - **[Buttons](https://github.com/shabegom/buttons)** by shabegom
 - **[Kanban](https://github.com/mgmeyers/obsidian-kanban)** by mgmeyers
 - **[Editing Toolbar](https://github.com/PKM-er/obsidian-editing-toolbar)** by Cuman
-- **[Style Settings](https://github.com/obsidian-community/obsidian-style-settings)**, originally by mgmeyers, now maintained by the Obsidian community
 
 Fonts: [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative)
 by Natanael Gama, licensed under the [SIL Open Font License](fonts/OFL.txt).

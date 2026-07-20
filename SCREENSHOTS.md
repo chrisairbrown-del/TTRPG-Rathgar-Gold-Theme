@@ -7,16 +7,16 @@ higher-resolution reshoot, etc).
 
 | File | Source | Notes |
 |---|---|---|
-| `media/hero.jpg` | Dashboard — World Building.md, live vault | Flagship shot: full card grid, spellbook backdrop, gold accents |
+| `media/hero.jpg` | the World Building dashboard note, live vault | Flagship shot: full card grid, spellbook backdrop, gold accents |
 | `media/dashboard-grid.jpg` | same source as hero.jpg | Reused; only one World Building shot was taken |
-| `media/backdrop.jpg` | Dashboard — Session Running.md, live vault | Crimson accent variant, its own backdrop photo |
+| `media/backdrop.jpg` | the Session Running dashboard note, live vault | Crimson accent variant, its own backdrop photo |
 | `media/canvas.jpg` | **Demo - Canvas Board.canvas, test vault** | Deliberately NOT from the live vault: its Canvas card backdrop is set to an image with real licensing risk. The test vault ships with no backdrop image at all, matching the public theme's default, so there's nothing to license-check |
 | `media/statblock.jpg` | Berit.md, live vault | Fantasy Statblocks gold glow |
-| `media/dice-roller.jpg` | Quick Roll card crop, Dashboard — Session Running.md | Die-shaped buttons, some showing rolled results |
+| `media/dice-roller.jpg` | Quick Roll card crop, the Session Running dashboard note | Die-shaped buttons, some showing rolled results |
 | `media/infobox.jpg` | an NPC note (Shadow), live vault | Dedicated floating-infobox shot |
 | `media/light-mode.jpg` | an NPC note (Marcion), live vault, light mode | Statblock + infobox together, proves the light-mode claim in the README intro |
 | `media/buttons.jpg` | New NPC/Faction/Location button row, live vault | Cropped tight to the Buttons integration specifically |
-| `media/kanban.jpg` | Kanban — Act 1 Build Checklist.md, live vault | Real board showing themed session-divider rows |
+| `media/kanban.jpg` | the Act 1 Build Checklist Kanban board, live vault | Real board showing themed session-divider rows |
 | `media/callouts.gif` | screen recording, live vault, converted with ffmpeg | GIF instead of a static shot, since a single frame can't show all 9 callout types distinctly |
 
 ## Excluded
