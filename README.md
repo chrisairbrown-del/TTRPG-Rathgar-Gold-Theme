@@ -51,15 +51,11 @@ The core CSS:
 ### Optional backdrop photos, your own
 
 Dashboard notes and Canvas cards support a full-bleed background photo
-behind a dark gradient overlay. TTRPG - Rathgar Gold ships with **no
-backdrop images at all** and never makes a network call to load one,
-matching the Community Themes rule that a theme can't load remote
-assets. Want your own? Edit `theme.css` directly and paste a base64
-`data:` URI into one of the `--rg-backdrop-*` variables. See
-[`images/README.md`](images/README.md) for the exact steps. It's not
-elegant, but it's local, offline, and it works. Light mode uses its own
-lighter overlay instead of the dark-mode gradient, so a backdrop set in
-light mode stays legible instead of washing out.
+behind a gradient overlay. TTRPG - Rathgar Gold ships with **no backdrop
+images at all** and never makes a network call to load one, matching
+the Community Themes rule that a theme can't load remote assets. Light
+mode uses its own lighter overlay instead of the dark-mode gradient, so
+a backdrop set in light mode stays legible instead of washing out.
 
 ![Dashboard backdrop example](media/backdrop.jpg)
 
@@ -77,6 +73,29 @@ of reusing the dark-mode gradient):
     var(--rg-backdrop-session);
 }
 ```
+
+There are three backdrop slots, each a plain CSS variable:
+
+| Variable | Applies to |
+|---|---|
+| `--rg-backdrop-world` | any note tagged `cssclasses: [dashboard-wb]` |
+| `--rg-backdrop-session` | any note tagged `cssclasses: [dashboard-sr]` |
+| `--rg-backdrop-canvas-card` | a crimson-metadata card (`[!card|crimson]`) inside a Canvas board |
+
+**Recommended: [CSS Resource Variables](https://github.com/chrisairbrown-del/CSS-Resource-Variables).**
+This is a small, separate plugin (not specific to this theme) that maps
+a file already in your vault to a CSS variable, with a real file
+picker, no manual editing. Install it, then in **Settings -> CSS
+Resource Variables**, click **Add mapping**, pick an image, and type
+one of the three variable names above (no leading `--`, the plugin adds
+that). That's the whole setup. See that plugin's own README for how it
+works and what else it's useful for.
+
+**No extra plugin?** Edit `theme.css` directly and paste a base64
+`data:` URI into one of the three variables above. See
+[`images/README.md`](images/README.md) for the exact steps. It's not
+elegant, but it's local, offline, and it works without installing
+anything else.
 
 ### Canvas boards
 
