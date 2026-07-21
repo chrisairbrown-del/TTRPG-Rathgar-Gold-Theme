@@ -2,8 +2,12 @@
 
 This folder is empty on purpose. TTRPG - Rathgar Gold ships with no
 backdrop images at all. Dashboard-style notes and Canvas cards support
-an optional background photo, but you provide it, and this file walks
-through the only method confirmed to actually work.
+an optional background photo, but you provide it.
+
+The easiest way is the [CSS Resource Variables](https://github.com/chrisairbrown-del/CSS-Resource-Variables)
+plugin, see the main README's **Optional backdrop photos** section.
+This file walks through the manual fallback for anyone who doesn't
+want to install an extra plugin.
 
 ## Why this is more manual than it sounds like it should be
 
@@ -11,19 +15,21 @@ Obsidian doesn't load `theme.css` as a linked file with its own folder
 context; it reads the file as text and injects it into the app, so a
 short relative path like `images/my-backdrop.jpg` can't resolve to a
 file on your disk. Full local-file URLs (`file:///...`, `app://local/...`)
-don't work either, both were tested directly and failed. The only
-method confirmed to work is a base64 `data:` URI pasted straight into
-`theme.css`, the same way this theme's own fonts are bundled.
+don't work either, both were tested directly and failed. Without a
+plugin, the only method confirmed to work is a base64 `data:` URI
+pasted straight into `theme.css`, the same way this theme's own fonts
+are bundled.
 
 ## How to add one
 
 1. Add `cssclasses` to the frontmatter (the `---`-delimited block at the
    very top of the note) of whichever note type you want a backdrop on.
-   For example, a session-dashboard note:
+   Any class containing "dashboard" works; add "sr" too for the session
+   accent and backdrop slot. For example:
 
    ```yaml
    ---
-   cssclasses: [dashboard-sr]
+   cssclasses: [my-session-dashboard-sr]
    ---
    ```
 
@@ -43,19 +49,19 @@ method confirmed to work is a base64 `data:` URI pasted straight into
    `url("data:image/jpeg;base64,<paste the long string here>")`,
    keeping the quotes:
 
-   - `--rg-backdrop-session` -- applies to any note tagged
-     `cssclasses: [dashboard-sr]`
-   - `--rg-backdrop-world` -- applies to any note tagged
-     `cssclasses: [dashboard-wb]`
+   - `--rg-backdrop-session` -- applies to any dashboard note that also
+     has "sr" in its `cssclasses`
+   - `--rg-backdrop-world` -- applies to any dashboard note without "sr"
    - `--rg-backdrop-canvas-card` -- applies to a crimson-metadata card
      (`[!card|crimson]`) inside a Canvas board
 
 4. Reload the note (close and reopen the tab, or reload the vault) to
    see it applied.
 
-This is genuinely more work than "drop a file in a folder," and a
-friendlier option is being explored. For now, this is the one method
-that actually works, offline, with no network call.
+This is genuinely more work than "drop a file in a folder." If that
+sounds like too much, install CSS Resource Variables instead, it does
+the same thing through a real file picker. Either way, everything
+stays offline with no network call.
 
 ## Sizing recommendations
 

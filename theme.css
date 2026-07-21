@@ -61,6 +61,7 @@
   --rg-accent-gold-bright: #ffc966;
   --rg-accent-crimson: #e0343f;
   --rg-accent-crimson-bright: #ff5b63;
+  --rg-backdrop-world: none;
   --rg-backdrop-session: none;
   --rg-backdrop-canvas-card: none;
   --rg-status-alive: #59c27a;
@@ -415,46 +416,48 @@ a.internal-link:hover,
 }
 
 /* ====================================================================
-   Dashboard-specific scoping, via `cssclasses: [dashboard-wb]` /
-   `[dashboard-sr]` frontmatter on a note -- NOT applied vault-wide.
-   Regular notes (NPCs, sessions, world/faction files) stay on the
-   plain callout/typography treatment above; only notes opting into one
-   of these two classes get the full-bleed photo + glass card treatment.
-   Targets both reading-view and source/live-preview containers since
-   cssclasses lands on both.
-   ==================================================================== */
+   Dashboard-specific scoping, via any `cssclasses` entry containing
+   the substring "dashboard" -- NOT applied vault-wide. Regular notes
+   (NPCs, sessions, world/faction files) stay on the plain callout/
+   typography treatment above; only a note opting into a class like
+   this gets the full-bleed photo + glass card treatment. `dashboard-wb`
+   and `dashboard-sr` keep working exactly as before (both contain
+   "dashboard"), and so does any custom name a user picks, as long as
+   it contains "dashboard" somewhere, e.g. `my-campaign-dashboard`.
+   Adding "sr" anywhere in the same note's cssclasses (e.g. the existing
+   `dashboard-sr`, or a custom `dashboard-session-sr`) switches to the
+   crimson accent and the session backdrop slot; without "sr" a
+   dashboard defaults to gold and the world backdrop slot. Targets both
+   reading-view and source/live-preview containers since cssclasses
+   lands on both. */
 
 /* cssclasses lands directly on the SAME element as .markdown-preview-
    view/.markdown-source-view, not on some separate wrapping ancestor --
-   a descendant-combinator selector (".dashboard-sr .markdown-preview-
-   view", a space between the two classes) can never match two classes
-   sitting on one element, so a photo background set that way silently
-   never applies. The compound (no-space, same-element) form below is
-   the one that actually matches; the descendant form is kept alongside
-   it in case any Obsidian view context nests them instead. */
-.dashboard-wb .markdown-preview-view,
-.dashboard-wb .markdown-source-view,
-.dashboard-wb.markdown-preview-view,
-.dashboard-wb.markdown-source-view,
-.dashboard-sr .markdown-preview-view,
-.dashboard-sr .markdown-source-view,
-.dashboard-sr.markdown-preview-view,
-.dashboard-sr.markdown-source-view {
+   a descendant-combinator selector (with a space between the attribute
+   selector and the target) can never match two classes sitting on one
+   element, so a photo background set that way silently never applies.
+   The compound (no-space, same-element) form below is the one that
+   actually matches; the descendant form is kept alongside it in case
+   any Obsidian view context nests them instead. */
+[class*="dashboard"] .markdown-preview-view,
+[class*="dashboard"] .markdown-source-view,
+[class*="dashboard"].markdown-preview-view,
+[class*="dashboard"].markdown-source-view {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
 }
 
-.theme-dark .dashboard-wb .markdown-preview-view,
-.theme-dark .dashboard-wb .markdown-source-view,
-.theme-dark .dashboard-wb.markdown-preview-view,
-.theme-dark .dashboard-wb.markdown-source-view {
+.theme-dark [class*="dashboard"] .markdown-preview-view,
+.theme-dark [class*="dashboard"] .markdown-source-view,
+.theme-dark [class*="dashboard"].markdown-preview-view,
+.theme-dark [class*="dashboard"].markdown-source-view {
   background-image: linear-gradient(180deg, rgba(6, 6, 8, 0.42), rgba(6, 6, 8, 0.64)), var(--rg-backdrop-world);
 }
-.theme-dark .dashboard-sr .markdown-preview-view,
-.theme-dark .dashboard-sr .markdown-source-view,
-.theme-dark .dashboard-sr.markdown-preview-view,
-.theme-dark .dashboard-sr.markdown-source-view {
+.theme-dark [class*="dashboard"][class*="sr"] .markdown-preview-view,
+.theme-dark [class*="dashboard"][class*="sr"] .markdown-source-view,
+.theme-dark [class*="dashboard"][class*="sr"].markdown-preview-view,
+.theme-dark [class*="dashboard"][class*="sr"].markdown-source-view {
   background-image: linear-gradient(180deg, rgba(6, 6, 8, 0.42), rgba(6, 6, 8, 0.64)), var(--rg-backdrop-session);
 }
 /* Light mode uses its own lighter overlay instead of the dark-mode
@@ -462,21 +465,20 @@ a.internal-link:hover,
    would fight the parchment card color and read muddy. The overlay is
    strong enough to keep card text legible over whatever image a user
    sets, light or dark. */
-.theme-light .dashboard-wb .markdown-preview-view,
-.theme-light .dashboard-wb .markdown-source-view,
-.theme-light .dashboard-wb.markdown-preview-view,
-.theme-light .dashboard-wb.markdown-source-view {
+.theme-light [class*="dashboard"] .markdown-preview-view,
+.theme-light [class*="dashboard"] .markdown-source-view,
+.theme-light [class*="dashboard"].markdown-preview-view,
+.theme-light [class*="dashboard"].markdown-source-view {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.72)), var(--rg-backdrop-world);
 }
-.theme-light .dashboard-sr .markdown-preview-view,
-.theme-light .dashboard-sr .markdown-source-view,
-.theme-light .dashboard-sr.markdown-preview-view,
-.theme-light .dashboard-sr.markdown-source-view {
+.theme-light [class*="dashboard"][class*="sr"] .markdown-preview-view,
+.theme-light [class*="dashboard"][class*="sr"] .markdown-source-view,
+.theme-light [class*="dashboard"][class*="sr"].markdown-preview-view,
+.theme-light [class*="dashboard"][class*="sr"].markdown-source-view {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.72)), var(--rg-backdrop-session);
 }
 
-.dashboard-wb .inline-title,
-.dashboard-sr .inline-title {
+[class*="dashboard"] .inline-title {
   font-family: var(--rg-font-display);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
   text-align: center;
@@ -491,29 +493,29 @@ a.internal-link:hover,
    placement puts the wrapper. Target the real grid item, .mod-header,
    and reorder its two children (title, Properties) via flexbox `order`
    instead of grid `order`. */
-.dashboard-wb .mod-header,
-.dashboard-sr .mod-header {
+[class*="dashboard"] .mod-header {
   grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
 }
-.dashboard-wb .mod-header .metadata-container,
-.dashboard-sr .mod-header .metadata-container {
+[class*="dashboard"] .mod-header .metadata-container {
   order: 0;
 }
-.dashboard-wb .mod-header .inline-title,
-.dashboard-sr .mod-header .inline-title {
+[class*="dashboard"] .mod-header .inline-title {
   order: 1;
 }
 
-/* Session-Running gets the crimson accent instead of gold. Custom
-   properties resolve per-element using the nearest inherited value, so
-   redefining --rg-accent-gold(-bright) here correctly re-colors every
-   rule that already reads it (links, hr divider, --interactive-accent)
-   for anything inside .dashboard-sr, without touching the Five Labels
-   callout colors above (those use hardcoded RGB triplets on purpose --
-   Canon stays gold everywhere, it's a semantic label, not a mode accent). */
-.dashboard-sr {
+/* A dashboard with "sr" in its cssclasses gets the crimson accent
+   instead of gold. Custom properties resolve per-element using the
+   nearest inherited value, so redefining --rg-accent-gold(-bright)
+   here correctly re-colors every rule that already reads it (links,
+   hr divider, --interactive-accent) for anything inside a matching
+   dashboard, without touching the Five Labels callout colors above
+   (those use hardcoded RGB triplets on purpose -- Canon stays gold
+   everywhere, it's a semantic label, not a mode accent). The two
+   attribute selectors chained together require both substrings on the
+   same element's class list. */
+[class*="dashboard"][class*="sr"] {
   --rg-accent-gold: var(--rg-accent-crimson);
   --rg-accent-gold-bright: var(--rg-accent-crimson-bright);
   --interactive-accent: var(--rg-accent-crimson);
@@ -525,12 +527,9 @@ a.internal-link:hover,
 /* Glass-card treatment: Dataview's real query-block wrapper class, plus
    a reusable .rg-glass class for any hand-authored block that needs the
    same look. Only active inside a dashboard note. */
-.dashboard-wb .block-language-dataview,
-.dashboard-wb .block-language-dataviewjs,
-.dashboard-wb .rg-glass,
-.dashboard-sr .block-language-dataview,
-.dashboard-sr .block-language-dataviewjs,
-.dashboard-sr .rg-glass {
+[class*="dashboard"] .block-language-dataview,
+[class*="dashboard"] .block-language-dataviewjs,
+[class*="dashboard"] .rg-glass {
   background: rgba(13, 13, 16, 0.6);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
@@ -538,12 +537,9 @@ a.internal-link:hover,
   border-radius: 8px;
   padding: 1rem 1.25rem;
 }
-.theme-light .dashboard-wb .block-language-dataview,
-.theme-light .dashboard-wb .block-language-dataviewjs,
-.theme-light .dashboard-wb .rg-glass,
-.theme-light .dashboard-sr .block-language-dataview,
-.theme-light .dashboard-sr .block-language-dataviewjs,
-.theme-light .dashboard-sr .rg-glass {
+.theme-light [class*="dashboard"] .block-language-dataview,
+.theme-light [class*="dashboard"] .block-language-dataviewjs,
+.theme-light [class*="dashboard"] .rg-glass {
   background: rgba(255, 255, 255, 0.72);
 }
 
@@ -567,16 +563,14 @@ a.internal-link:hover,
    separate markdown heading needed inside.
 
    3 equal columns, every card a fixed uniform size. */
-.dashboard-wb .markdown-preview-sizer,
-.dashboard-sr .markdown-preview-sizer {
+[class*="dashboard"] .markdown-preview-sizer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.85rem;
   align-items: start;
   align-content: start;
 }
-.dashboard-wb .metadata-container,
-.dashboard-sr .metadata-container {
+[class*="dashboard"] .metadata-container {
   grid-column: 1 / -1;
 }
 /* Obsidian renders a hidden raw-frontmatter block, `.el-pre.mod-
@@ -586,8 +580,7 @@ a.internal-link:hover,
    a cell and shifting every card after it by one slot. It has no
    visible content to lose, so removing it from layout entirely is
    safe. */
-.dashboard-wb .mod-frontmatter,
-.dashboard-sr .mod-frontmatter {
+[class*="dashboard"] .mod-frontmatter {
   display: none;
 }
 /* If a dashboard's card count doesn't divide evenly by 3, the selector
@@ -601,13 +594,12 @@ a.internal-link:hover,
    :has() selects the .el-div that contains a card callout AND has no
    following .el-div sibling, which is correct regardless of what
    non-.el-div elements come after it. */
-.dashboard-wb .markdown-preview-sizer > .el-div:has(> .callout[data-callout="card"]):not(:has(~ .el-div)) {
+[class*="dashboard"] .markdown-preview-sizer > .el-div:has(> .callout[data-callout="card"]):not(:has(~ .el-div)) {
   grid-column: 1 / -1;
 }
 /* Cards sit directly on the photo backdrop with just a tinted
    background, no glass-blur effect. */
-.dashboard-wb .callout[data-callout="card"],
-.dashboard-sr .callout[data-callout="card"] {
+[class*="dashboard"] .callout[data-callout="card"] {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   border: 1px solid var(--rg-border);
@@ -623,8 +615,7 @@ a.internal-link:hover,
   margin: 0;
   background: rgba(13, 13, 16, 0.16);
 }
-.theme-light .dashboard-wb .callout[data-callout="card"],
-.theme-light .dashboard-sr .callout[data-callout="card"] {
+.theme-light [class*="dashboard"] .callout[data-callout="card"] {
   background: rgba(255, 255, 255, 0.72);
 }
 .theme-light .canvas-sr .callout[data-callout="card"] {
@@ -674,7 +665,8 @@ a.internal-link:hover,
    reachable hook for "which file is this embed from" exists anywhere
    in a canvas node's rendered subtree). Session Running's cards use
    this so they read crimson in both the dashboard note and its Canvas
-   widget-board, without needing `.dashboard-sr` to reach the embed. */
+   widget-board, without needing the dashboard's own "sr" class to
+   reach the embed. */
 .callout[data-callout="card"][data-callout-metadata~="crimson"] {
   --rg-accent-gold: var(--rg-accent-crimson);
   --rg-accent-gold-bright: var(--rg-accent-crimson-bright);
@@ -683,15 +675,13 @@ a.internal-link:hover,
   --text-accent: var(--rg-accent-crimson-bright);
   --text-accent-hover: var(--rg-accent-crimson);
 }
-.dashboard-wb .callout[data-callout="card"] .callout-icon,
-.dashboard-sr .callout[data-callout="card"] .callout-icon {
+[class*="dashboard"] .callout[data-callout="card"] .callout-icon {
   display: none;
 }
 /* This selector (4 class/attribute components) already outweighs
    Obsidian's own base rule for this element (.callout-title-inner,
    1 component), so no !important is needed to win. */
-.dashboard-wb .callout[data-callout="card"] .callout-title-inner,
-.dashboard-sr .callout[data-callout="card"] .callout-title-inner {
+[class*="dashboard"] .callout[data-callout="card"] .callout-title-inner {
   font-family: var(--rg-font-display);
   font-size: 1.15rem;
   color: var(--rg-accent-gold-bright);
@@ -699,10 +689,8 @@ a.internal-link:hover,
 /* Nested dataviewjs/dataview blocks don't get their own separate glass
    panel once inside a card callout -- the callout itself is the single
    visual card now, content renders flush inside it. */
-.dashboard-wb .callout[data-callout="card"] .block-language-dataview,
-.dashboard-wb .callout[data-callout="card"] .block-language-dataviewjs,
-.dashboard-sr .callout[data-callout="card"] .block-language-dataview,
-.dashboard-sr .callout[data-callout="card"] .block-language-dataviewjs {
+[class*="dashboard"] .callout[data-callout="card"] .block-language-dataview,
+[class*="dashboard"] .callout[data-callout="card"] .block-language-dataviewjs {
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -720,19 +708,16 @@ a.internal-link:hover,
    (a die-roller button grid or a calendar month view, for example)
    to avoid internal scrolling; 400px works well for typical dashboard
    widgets. */
-.dashboard-wb .callout[data-callout="card"],
-.dashboard-sr .callout[data-callout="card"] {
+[class*="dashboard"] .callout[data-callout="card"] {
   height: 400px;
   padding: 0.6rem 0.9rem;
   display: flex;
   flex-direction: column;
 }
-.dashboard-wb .callout[data-callout="card"] .callout-title,
-.dashboard-sr .callout[data-callout="card"] .callout-title {
+[class*="dashboard"] .callout[data-callout="card"] .callout-title {
   flex: 0 0 auto;
 }
-.dashboard-wb .callout[data-callout="card"] .callout-content,
-.dashboard-sr .callout[data-callout="card"] .callout-content {
+[class*="dashboard"] .callout[data-callout="card"] .callout-content {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -1144,7 +1129,7 @@ a.internal-link:hover,
 }
 
 /* ====================================================================
-   Canvas theming. Canvas nodes don't inherit .dashboard-wb-scoped
+   Canvas theming. Canvas nodes don't inherit dashboard-scoped
    styling (an embedded file's own cssclasses don't propagate into
    Canvas's node chrome), and Canvas reads its own separate token set
    (--canvas-background, --canvas-color) rather than
@@ -1220,12 +1205,12 @@ a.internal-link:hover,
 }
 
 /* Unscoped [!card] fallback. [!card] is a custom callout type, styled
-   inside .dashboard-wb/.dashboard-sr scope above. Outside that scope --
-   Canvas embeds, or any other context -- Obsidian falls back to its
-   default blue "note" callout styling. This rule gives [!card] a sane
-   non-blue default anywhere it appears; the more specific
-   .dashboard-wb/.dashboard-sr rules above still win there via
-   specificity, so the full glass/photo dashboard look is unaffected. */
+   inside the dashboard scope above ([class*="dashboard"]). Outside
+   that scope -- Canvas embeds, or any other context -- Obsidian falls
+   back to its default blue "note" callout styling. This rule gives
+   [!card] a sane non-blue default anywhere it appears; the more
+   specific dashboard rules above still win there via specificity, so
+   the full glass/photo dashboard look is unaffected. */
 .callout[data-callout="card"] {
   background: var(--rg-surface-alt);
   border: 1px solid var(--rg-border);
@@ -1425,7 +1410,7 @@ a.internal-link:hover,
    `.dice-roller-result` (real plugin output, untouched) is repositioned
    to sit in that exact same spot instead of floating beside it, and the
    attr() label is hidden via :has() so the two never show at once. */
-.dashboard-sr .callout[data-callout="card"] .dice-roller,
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller,
 .canvas-sr .callout[data-callout="card"] .dice-roller {
   position: relative;
   width: 52px;
@@ -1436,9 +1421,9 @@ a.internal-link:hover,
   background: var(--rg-accent-crimson);
   margin: 0;
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller-button,
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller-button,
 .canvas-sr .callout[data-callout="card"] .dice-roller-button,
-.dashboard-sr .callout[data-callout="card"] .dice-roller-formula,
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller-formula,
 .canvas-sr .callout[data-callout="card"] .dice-roller-formula {
   display: none;
 }
@@ -1461,7 +1446,7 @@ a.internal-link:hover,
   font-size: 0.8rem;
   margin-bottom: 0.35rem;
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller::before,
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller::before,
 .canvas-sr .callout[data-callout="card"] .dice-roller::before {
   content: attr(data-dice);
   position: absolute;
@@ -1475,11 +1460,11 @@ a.internal-link:hover,
   font-size: 0.85rem;
   pointer-events: none;
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller:has(.dice-roller-result:not(:empty))::before,
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller:has(.dice-roller-result:not(:empty))::before,
 .canvas-sr .callout[data-callout="card"] .dice-roller:has(.dice-roller-result:not(:empty))::before {
   display: none;
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller-result,
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller-result,
 .canvas-sr .callout[data-callout="card"] .dice-roller-result {
   position: absolute;
   inset: 0;
@@ -1490,33 +1475,33 @@ a.internal-link:hover,
   font-weight: 700;
   font-size: 1.25rem;
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d4"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d4"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d4"] {
   clip-path: polygon(50% 6%, 96% 94%, 4% 94%);
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d6"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d6"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d6"] {
   border-radius: 6px;
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d8"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d8"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d8"] {
   clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%);
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d10"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d10"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d10"],
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d12"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d12"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d12"],
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d100"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d100"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d100"] {
   clip-path: polygon(50% 2%, 98% 38%, 80% 96%, 20% 96%, 2% 38%);
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d20"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d20"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d20"],
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="2d20"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="2d20"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="2d20"] {
   clip-path: polygon(25% 2%, 75% 2%, 98% 50%, 75% 98%, 25% 98%, 2% 50%);
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d2"],
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d2"],
 .canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d2"] {
   border-radius: 50%;
 }

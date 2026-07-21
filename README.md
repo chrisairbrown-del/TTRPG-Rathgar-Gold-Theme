@@ -3,9 +3,10 @@
 A gold-and-parchment Obsidian theme built for running a tabletop campaign
 out of your vault. TTRPG - Rathgar Gold solves one specific problem: turning a
 note full of `dataview`/`dataviewjs` queries into a real dashboard. Tag a
-note `cssclasses: [dashboard-wb]` or `[dashboard-sr]`, wrap each widget in
-a `[!card]` callout, and the theme handles the rest: a uniform grid, glass
-panels, and an optional full-bleed backdrop, with no manual CSS per note.
+note with any `cssclasses` value containing the word "dashboard" (your own
+name, not a fixed string), wrap each widget in a `[!card]` callout, and the
+theme handles the rest: a uniform grid, glass panels, and an optional
+full-bleed backdrop, with no manual CSS per note.
 
 ![TTRPG - Rathgar Gold hero screenshot](media/hero.jpg)
 
@@ -17,32 +18,36 @@ Dark and light mode are both fully supported.
 
 ### Dashboard card grids
 
-Tag a note `cssclasses: [dashboard-wb]` or `[dashboard-sr]` and every
-top-level `[!card]` callout becomes a uniform-size grid tile. The title
-bar doubles as the card header; the content area scrolls internally if
-it overflows. No manual CSS per widget. A `[!cardfull]` callout spans the
-full grid width for a wider widget, and works whether the card holds a
-`dataview`/`dataviewjs` query, a table, or plain markdown.
+Tag a note with a `cssclasses` value containing "dashboard" (`dashboard-wb`,
+`my-campaign-dashboard`, whatever you want to call it, as long as the word
+is in there somewhere) and every top-level `[!card]` callout becomes a
+uniform-size grid tile. The title bar doubles as the card header; the
+content area scrolls internally if it overflows. No manual CSS per widget.
+A `[!cardfull]` callout spans the full grid width for a wider widget, and
+works whether the card holds a `dataview`/`dataviewjs` query, a table, or
+plain markdown.
+
+Add "sr" anywhere in the same note's `cssclasses` (its own class, or
+appended to your dashboard class, e.g. `my-dashboard-sr`) to switch to
+the crimson accent and the session backdrop slot instead of gold. Leave
+it out for the default gold, world-building look.
 
 ![Dashboard card grid](media/dashboard-grid.jpg)
 
 The core CSS:
 
 ```css
-.dashboard-wb .markdown-preview-sizer,
-.dashboard-sr .markdown-preview-sizer {
+[class*="dashboard"] .markdown-preview-sizer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.85rem;
 }
-.dashboard-wb .callout[data-callout="card"],
-.dashboard-sr .callout[data-callout="card"] {
+[class*="dashboard"] .callout[data-callout="card"] {
   height: 400px;
   display: flex;
   flex-direction: column;
 }
-.dashboard-wb .callout[data-callout="card"] .callout-content,
-.dashboard-sr .callout[data-callout="card"] .callout-content {
+[class*="dashboard"] .callout[data-callout="card"] .callout-content {
   flex: 1 1 auto;
   overflow-y: auto;
 }
@@ -64,11 +69,11 @@ The core CSS (`--rg-backdrop-session`/`--rg-backdrop-world` default to
 of reusing the dark-mode gradient):
 
 ```css
-.theme-dark .dashboard-sr .markdown-preview-view {
+.theme-dark [class*="dashboard"][class*="sr"] .markdown-preview-view {
   background-image: linear-gradient(180deg, rgba(6, 6, 8, 0.42), rgba(6, 6, 8, 0.64)),
     var(--rg-backdrop-session);
 }
-.theme-light .dashboard-sr .markdown-preview-view {
+.theme-light [class*="dashboard"][class*="sr"] .markdown-preview-view {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.72)),
     var(--rg-backdrop-session);
 }
@@ -78,8 +83,8 @@ There are three backdrop slots, each a plain CSS variable:
 
 | Variable | Applies to |
 |---|---|
-| `--rg-backdrop-world` | any note tagged `cssclasses: [dashboard-wb]` |
-| `--rg-backdrop-session` | any note tagged `cssclasses: [dashboard-sr]` |
+| `--rg-backdrop-world` | any dashboard note without "sr" in its `cssclasses` |
+| `--rg-backdrop-session` | any dashboard note with "sr" also in its `cssclasses` |
 | `--rg-backdrop-canvas-card` | a crimson-metadata card (`[!card|crimson]`) inside a Canvas board |
 
 **Recommended: [CSS Resource Variables](https://github.com/chrisairbrown-del/CSS-Resource-Variables).**
@@ -93,9 +98,9 @@ works and what else it's useful for.
 
 **No extra plugin?** Edit `theme.css` directly and paste a base64
 `data:` URI into one of the three variables above. See
-[`images/README.md`](images/README.md) for the exact steps. It's not
-elegant, but it's local, offline, and it works without installing
-anything else.
+[`images/README.md`](https://github.com/chrisairbrown-del/TTRPG-Rathgar-Gold-Theme/blob/main/images/README.md)
+for the exact steps. It's not elegant, but it's local, offline, and it
+works without installing anything else.
 
 ### Canvas boards
 
@@ -160,17 +165,17 @@ displayed in the same spot after rolling.
 The core CSS:
 
 ```css
-.dashboard-sr .callout[data-callout="card"] .dice-roller {
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller {
   position: relative;
   width: 52px;
   height: 52px;
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller::before {
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller::before {
   content: attr(data-dice);
   position: absolute;
   inset: 0;
 }
-.dashboard-sr .callout[data-callout="card"] .dice-roller[data-dice="1d4"] {
+[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d4"] {
   clip-path: polygon(50% 6%, 96% 94%, 4% 94%);
 }
 ```
@@ -201,8 +206,7 @@ The core CSS:
   color: var(--rg-accent-gold-bright);
   font-family: var(--rg-font-display);
 }
-.dashboard-wb .block-language-dataviewjs,
-.dashboard-sr .block-language-dataviewjs {
+[class*="dashboard"] .block-language-dataviewjs {
   background: rgba(13, 13, 16, 0.6);
   backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid var(--rg-border);
@@ -259,21 +263,25 @@ The core CSS:
 
 ## Building your own dashboard
 
-The `hero.jpg`/`dashboard-grid.jpg` grid above isn't a special widget,
+The card grid shown in the screenshots above isn't a special widget,
 it's five callouts in a plain note. Here's the exact recipe:
 
 **1. Tag the note.** Add frontmatter so the theme knows to grid this
-note instead of rendering it as normal flow:
+note instead of rendering it as normal flow. Any class containing the
+word "dashboard" works, so pick whatever name fits your vault:
 
 ```yaml
 ---
-cssclasses: [dashboard-wb]
+cssclasses: [my-campaign-dashboard]
 ---
 ```
 
-Use `dashboard-wb` for a world-building-style dashboard (gold accent) or
-`dashboard-sr` for a session-running-style one (crimson accent, see
-**Dashboard card grids** above).
+That gives you the gold, world-building-style accent. Add "sr" anywhere
+in the same list (`[my-campaign-dashboard-sr]`, or a second class like
+`[my-campaign-dashboard, sr]`) for the crimson, session-running-style
+accent instead (see **Dashboard card grids** above). `dashboard-wb` and
+`dashboard-sr` still work exactly as before if you'd rather keep using
+those.
 
 **2. Wrap each widget in a `[!card]` callout.** Anything can go inside:
 a `dataviewjs` query, a table, plain markdown, a `[!card|buttons-grid]`
@@ -303,12 +311,10 @@ internal scroll, glass panels, the backdrop) is automatic.
 changes in `theme.css`:
 
 ```css
-.dashboard-wb .markdown-preview-sizer,
-.dashboard-sr .markdown-preview-sizer {
+[class*="dashboard"] .markdown-preview-sizer {
   grid-template-columns: repeat(3, 1fr); /* change 3 to your column count */
 }
-.dashboard-wb .callout[data-callout="card"],
-.dashboard-sr .callout[data-callout="card"] {
+[class*="dashboard"] .callout[data-callout="card"] {
   height: 400px; /* change to your preferred card height */
 }
 ```
@@ -354,7 +360,7 @@ theme was built while learning from ITS Theme's own source, and it
 shows: the floating `[!infobox]` callout and its `|wide` variant are a
 direct port of ITS's mechanism and token mapping, adapted here to this
 theme's own color tokens, and several smaller techniques elsewhere in
-`theme.css` (Canvas icon theming, tab-bar specificity handling, and
+Rathgar Gold (Canvas icon theming, tab-bar specificity handling, and
 more) were worked out by reading how ITS Theme solved the same problem
 first. If you like anything about this theme, go look at ITS Theme
 itself: it's one of the most complete theming systems in the Obsidian
@@ -379,6 +385,11 @@ name:
 
 Fonts: [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative)
 by Natanael Gama, licensed under the [SIL Open Font License](fonts/OFL.txt).
+
+## Support
+
+If this theme is useful to you, you can
+[buy me a coffee](https://www.buymeacoffee.com/valleytheknight).
 
 ## License
 
