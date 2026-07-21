@@ -26,5 +26,5 @@ test('name does not contain a restricted word', () => {
 
 test('fundingUrl and authorUrl are present', () => {
   assert.equal(manifest.fundingUrl, 'https://www.buymeacoffee.com/valleytheknight');
-  assert.equal(manifest.authorUrl, 'https://github.com/chrisairbrown-del');
+  assert.equal(manifest.authorUrl, 'https://github.com/ValleytheKnight');
 });

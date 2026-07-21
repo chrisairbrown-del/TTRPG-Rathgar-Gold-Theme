@@ -4,7 +4,7 @@ This folder is empty on purpose. TTRPG - Rathgar Gold ships with no
 backdrop images at all. Dashboard-style notes and Canvas cards support
 an optional background photo, but you provide it.
 
-The easiest way is the [CSS Resource Variables](https://github.com/chrisairbrown-del/CSS-Resource-Variables)
+The easiest way is the [CSS Resource Variables](https://github.com/ValleytheKnight/CSS-Resource-Variables)
 plugin, see the main README's **Optional backdrop photos** section.
 This file walks through the manual fallback for anyone who doesn't
 want to install an extra plugin.

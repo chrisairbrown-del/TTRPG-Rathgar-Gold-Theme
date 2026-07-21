@@ -87,7 +87,7 @@ There are three backdrop slots, each a plain CSS variable:
 | `--rg-backdrop-session` | any dashboard note with "sr" also in its `cssclasses` |
 | `--rg-backdrop-canvas-card` | a crimson-metadata card (`[!card|crimson]`) inside a Canvas board |
 
-**Recommended: [CSS Resource Variables](https://github.com/chrisairbrown-del/CSS-Resource-Variables).**
+**Recommended: [CSS Resource Variables](https://github.com/ValleytheKnight/CSS-Resource-Variables).**
 This is a small, separate plugin (not specific to this theme) that maps
 a file already in your vault to a CSS variable, with a real file
 picker, no manual editing. Install it, then in **Settings -> CSS
@@ -98,7 +98,7 @@ works and what else it's useful for.
 
 **No extra plugin?** Edit `theme.css` directly and paste a base64
 `data:` URI into one of the three variables above. See
-[`images/README.md`](https://github.com/chrisairbrown-del/TTRPG-Rathgar-Gold-Theme/blob/main/images/README.md)
+[`images/README.md`](https://github.com/ValleytheKnight/TTRPG-Rathgar-Gold-Theme/blob/main/images/README.md)
 for the exact steps. It's not elegant, but it's local, offline, and it
 works without installing anything else.
 
