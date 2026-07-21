@@ -1,14 +1,16 @@
 # Screenshots: what's captured and where it came from
 
 All screenshots for `README.md` have been captured and placed in
-`media/`. This file records what each one shows and its source, in case
-any need retaking later (a theme update that changes a visual, a
-higher-resolution reshoot, etc).
+`media/`, except the hero/submission screenshot, which lives at the
+repo root as `screenshot.jpg` since Obsidian's theme submission
+requires it there, not in a subfolder. This file records what each one
+shows and its source, in case any need retaking later (a theme update
+that changes a visual, a higher-resolution reshoot, etc).
 
 | File | Source | Notes |
 |---|---|---|
-| `media/hero.jpg` | the World Building dashboard note, live vault | Flagship shot: full card grid, spellbook backdrop, gold accents |
-| `media/dashboard-grid.jpg` | same source as hero.jpg | Reused; only one World Building shot was taken |
+| `screenshot.jpg` | the World Building dashboard note, live vault | Flagship shot: full card grid, spellbook backdrop, gold accents. Also the community-theme-store submission screenshot, kept at repo root on purpose |
+| `media/dashboard-grid.jpg` | same source as screenshot.jpg | Reused; only one World Building shot was taken |
 | `media/backdrop.jpg` | the Session Running dashboard note, live vault | Crimson accent variant, its own backdrop photo |
 | `media/canvas.jpg` | **Demo - Canvas Board.canvas, test vault** | Deliberately NOT from the live vault: its Canvas card backdrop is set to an image with real licensing risk. The test vault ships with no backdrop image at all, matching the public theme's default, so there's nothing to license-check |
 | `media/statblock.jpg` | Berit.md, live vault | Fantasy Statblocks gold glow |

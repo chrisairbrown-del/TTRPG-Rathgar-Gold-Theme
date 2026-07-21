@@ -8,7 +8,7 @@ name, not a fixed string), wrap each widget in a `[!card]` callout, and the
 theme handles the rest: a uniform grid, glass panels, and an optional
 full-bleed backdrop, with no manual CSS per note.
 
-![TTRPG - Rathgar Gold hero screenshot](media/hero.jpg)
+![TTRPG - Rathgar Gold hero screenshot](screenshot.jpg)
 
 Dark and light mode are both fully supported.
 
