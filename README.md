@@ -386,6 +386,10 @@ name:
 Fonts: [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative)
 by Natanael Gama, licensed under the [SIL Open Font License](fonts/OFL.txt).
 
+## Contributing
+
+Issues and pull requests are welcome.
+
 ## Support
 
 If this theme is useful to you, you can
