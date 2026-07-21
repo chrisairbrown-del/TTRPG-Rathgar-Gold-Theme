@@ -1,0 +1,11 @@
+{
+  "name": "ttrpg-rathgar-gold-theme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static verification tests for the TTRPG - Rathgar Gold Obsidian theme.",
+  "scripts": {
+    "test": "node --test test/manifest.test.ts test/theme-css.test.ts"
+  },
+  "license": "MIT"
+}
