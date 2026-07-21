@@ -87,14 +87,13 @@ There are three backdrop slots, each a plain CSS variable:
 | `--rg-backdrop-session` | any dashboard note with "sr" also in its `cssclasses` |
 | `--rg-backdrop-canvas-card` | a crimson-metadata card (`[!card|crimson]`) inside a Canvas board |
 
-**Recommended: [CSS Resource Variables](https://github.com/ValleytheKnight/CSS-Resource-Variables).**
-This is a small, separate plugin (not specific to this theme) that maps
-a file already in your vault to a CSS variable, with a real file
-picker, no manual editing. Install it, then in **Settings -> CSS
-Resource Variables**, click **Add mapping**, pick an image, and type
-one of the three variable names above (no leading `--`, the plugin adds
-that). That's the whole setup. See that plugin's own README for how it
-works and what else it's useful for.
+**Recommended: [CSS Resource Variables](https://github.com/ValleytheKnight/CSS-Resource-Variables), a plugin I built for exactly this.**
+Instead of hand-editing `theme.css` and pasting in a base64 image every
+time you want a new backdrop, this plugin gives you a real file picker:
+install it, then in **Settings -> CSS Resource Variables**, click **Add
+mapping**, pick an image already in your vault, and type one of the
+three variable names above (no leading `--`, the plugin adds that).
+That's the whole setup. See its own README for what else it does.
 
 **No extra plugin?** Edit `theme.css` directly and paste a base64
 `data:` URI into one of the three variables above. See
@@ -128,6 +127,17 @@ The core CSS:
   background-size: cover;
 }
 ```
+
+**Want the text inside a card to scale when you resize it?** That's not
+something CSS alone can do, Canvas has its own internal zoom-based font
+scaling that overrides any plain stylesheet rule regardless of
+specificity. I built [Canvas Text
+Scaler](https://github.com/ValleytheKnight/Canvas-Text-Scaler) to solve
+it: resize a card, the text inside scales with it, instead of only
+scaling when you zoom the whole board. It also plays safely with this
+theme (and any theme or snippet), a "Respect existing font-size CSS"
+toggle makes it back off if something else is already setting font-size
+on a card.
 
 ### Fantasy Statblocks
 
