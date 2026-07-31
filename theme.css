@@ -4,6 +4,104 @@
    Fantasy Statblocks, Dice Roller, Buttons, Kanban, and Canvas boards.
    ==================================================================== */
 
+/* @settings
+
+name: Rathgar Gold
+id: rathgar-gold
+settings:
+    -
+        id: rg-accent-heading
+        title: Accent colors
+        description: One control per accent, each with its own light and dark default. Every default below already matches this theme's built-in colors, so leaving a control untouched changes nothing.
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: rg-accent-gold
+        title: Gold accent
+        description: Primary accent color used for links, headings, active-state highlights, and interface accents.
+        type: variable-themed-color
+        format: hex
+        default-light: '#9c6f18'
+        default-dark: '#f0b23a'
+    -
+        id: rg-accent-gold-bright
+        title: Gold accent, bright
+        description: Brighter gold variant used for hover states and emphasis.
+        type: variable-themed-color
+        format: hex
+        default-light: '#bd8c2a'
+        default-dark: '#ffc966'
+    -
+        id: rg-accent-crimson
+        title: Crimson accent
+        description: Accent color used automatically in place of gold on dashboards and cards marked crimson, the sr dashboard class or a card's crimson metadata tag.
+        type: variable-themed-color
+        format: hex
+        default-light: '#c81e2c'
+        default-dark: '#e0343f'
+    -
+        id: rg-accent-crimson-bright
+        title: Crimson accent, bright
+        description: Brighter crimson variant used for hover states and emphasis on crimson-mode dashboards and cards.
+        type: variable-themed-color
+        format: hex
+        default-light: '#e83345'
+        default-dark: '#ff5b63'
+    -
+        id: rg-border-heading
+        title: Borders and dividers
+        description: A single color drives every border and divider in the theme, cards, tables, callouts, canvas node outlines, the sidebar/status-bar dividers, and Obsidian's own note-to-note divider lines. One control below, since this theme already ties all of them to one token.
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: rg-border
+        title: Border / divider color
+        description: Includes an alpha channel so the border reads as a subtle tint over whatever sits behind it. Default matches this theme's current appearance exactly (the gold accent at 35% opacity).
+        type: variable-themed-color
+        format: hex
+        opacity: true
+        default-light: '#9c6f1859'
+        default-dark: '#f0b23a59'
+    -
+        id: rg-canvas-heading
+        title: Canvas board
+        description: Colors used on Canvas boards specifically, separate from dashboard notes, since Canvas reads its own CSS variables rather than the usual background/text tokens.
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: canvas-background
+        title: Canvas board background
+        description: Solid fill behind every Canvas board. Obsidian paints this through the HTML5 canvas API, so it must stay a solid color, a gradient here will not render. Default matches this theme's current appearance exactly.
+        type: variable-themed-color
+        format: hex
+        default-light: '#ddd3ba'
+        default-dark: '#17110c'
+    -
+        id: canvas-dot-pattern
+        title: Canvas dot grid color
+        description: Color of the dot grid painted across a Canvas board. Includes an alpha channel to keep the grid subtle. Default matches this theme's current appearance exactly.
+        type: variable-themed-color
+        format: hex
+        opacity: true
+        default-light: '#9c6f1859'
+        default-dark: '#f0b23a59'
+
+*/
+
+/* Requires the Style Settings community plugin to expose a settings-pane
+   UI for the four accent colors above. Without it installed, the
+   hardcoded defaults in .theme-dark/.theme-light below stand exactly as
+   written, so a vault without the plugin renders identically to a vault
+   with it, before any user changes a default. Style Settings applies its
+   generated overrides via body.theme-dark.css-settings-manager and
+   body.theme-light.css-settings-manager selectors, which outweigh this
+   theme's own single-class .theme-dark/.theme-light selectors on
+   specificity alone, so no !important or source-order trick is needed
+   here for the override to win. */
+
 /* Dashboard/Canvas backdrops (--rg-backdrop-session, --rg-backdrop-world,
    --rg-backdrop-canvas-card below) default to none. Obsidian's renderer
    blocks the usual convenience paths for a user-supplied local image in
@@ -53,21 +151,28 @@
   --rg-ground: #0a0a0c;
   --rg-surface: #131316;
   --rg-surface-alt: #1a1a1e;
-  --rg-border: rgba(240, 178, 58, 0.35);
+  --rg-border: rgba(var(--rg-accent-gold-rgb), 0.35);
   --rg-text: #f2f0ec;
   --rg-text-muted: #a8a6a1;
+  --rg-text-muted-rgb: 168, 166, 161;
 
   --rg-accent-gold: #f0b23a;
+  --rg-accent-gold-rgb: 240, 178, 58;
   --rg-accent-gold-bright: #ffc966;
   --rg-accent-crimson: #e0343f;
+  --rg-accent-crimson-rgb: 224, 52, 63;
   --rg-accent-crimson-bright: #ff5b63;
   --rg-backdrop-world: none;
   --rg-backdrop-session: none;
   --rg-backdrop-canvas-card: none;
   --rg-status-alive: #59c27a;
+  --rg-status-alive-rgb: 89, 194, 122;
   --rg-status-deceased: #8b8f97;
+  --rg-status-deceased-rgb: 139, 143, 151;
   --rg-status-unknown: #9d7fe0;
+  --rg-status-unknown-rgb: 157, 127, 224;
   --rg-status-urgent: #ff7a3d;
+  --rg-status-urgent-rgb: 255, 122, 61;
 
   --background-primary: var(--rg-ground);
   --background-primary-alt: var(--rg-surface);
@@ -75,28 +180,28 @@
   --background-secondary-alt: var(--rg-surface-alt);
   --background-modifier-border: var(--rg-border);
   --background-modifier-box-shadow: rgba(0, 0, 0, 0.45);
-  --background-modifier-success: rgba(89, 194, 122, 0.18);
+  --background-modifier-success: rgba(var(--rg-status-alive-rgb), 0.18);
   --background-modifier-error: rgba(224, 52, 63, 0.18);
   --background-modifier-error-rgb: 224, 52, 63;
   --background-modifier-form-field: var(--rg-surface-alt);
-  --background-modifier-hover: rgba(240, 178, 58, 0.12);
+  --background-modifier-hover: rgba(var(--rg-accent-gold-rgb), 0.12);
 
   --text-normal: var(--rg-text);
   --text-muted: var(--rg-text-muted);
-  --text-faint: rgba(168, 166, 161, 0.6);
+  --text-faint: rgba(var(--rg-text-muted-rgb), 0.6);
   --text-error: var(--rg-accent-crimson-bright);
   --text-success: var(--rg-status-alive);
   --text-accent: var(--rg-accent-gold-bright);
   --text-accent-hover: var(--rg-accent-gold);
-  --text-on-accent: #0a0a0c;
-  --text-selection: rgba(240, 178, 58, 0.28);
-  --text-highlight-bg: rgba(240, 178, 58, 0.32);
+  --text-on-accent: var(--rg-ground);
+  --text-selection: rgba(var(--rg-accent-gold-rgb), 0.28);
+  --text-highlight-bg: rgba(var(--rg-accent-gold-rgb), 0.32);
 
   --interactive-normal: var(--rg-surface-alt);
   --interactive-hover: #232329;
   --interactive-accent: var(--rg-accent-gold);
   --interactive-accent-hover: var(--rg-accent-gold-bright);
-  --interactive-accent-rgb: 240, 178, 58;
+  --interactive-accent-rgb: var(--rg-accent-gold-rgb);
 
   --divider-color: var(--rg-border);
   --code-background: var(--rg-surface-alt);
@@ -112,21 +217,28 @@
   --rg-ground: #ddd3ba;
   --rg-surface: #e9e0c8;
   --rg-surface-alt: #cfc2a0;
-  --rg-border: rgba(156, 111, 24, 0.35);
+  --rg-border: rgba(var(--rg-accent-gold-rgb), 0.35);
   --rg-text: #26211a;
   --rg-text-muted: #6d6353;
+  --rg-text-muted-rgb: 109, 99, 83;
 
   /* Deep honey bronze: deliberately less saturated than a true gold,
      since a more vivid hue clashes with the parchment ground. */
   --rg-accent-gold: #9c6f18;
+  --rg-accent-gold-rgb: 156, 111, 24;
   --rg-accent-gold-bright: #bd8c2a;
   --rg-accent-crimson: #c81e2c;
+  --rg-accent-crimson-rgb: 200, 30, 44;
   --rg-accent-crimson-bright: #e83345;
 
   --rg-status-alive: #1f9a4f;
+  --rg-status-alive-rgb: 31, 154, 79;
   --rg-status-deceased: #6b6f76;
+  --rg-status-deceased-rgb: 107, 111, 118;
   --rg-status-unknown: #7455c9;
+  --rg-status-unknown-rgb: 116, 85, 201;
   --rg-status-urgent: #d85a1f;
+  --rg-status-urgent-rgb: 216, 90, 31;
 
   --background-primary: var(--rg-ground);
   --background-primary-alt: var(--rg-surface);
@@ -134,28 +246,28 @@
   --background-secondary-alt: var(--rg-surface-alt);
   --background-modifier-border: var(--rg-border);
   --background-modifier-box-shadow: rgba(0, 0, 0, 0.12);
-  --background-modifier-success: rgba(31, 154, 79, 0.14);
+  --background-modifier-success: rgba(var(--rg-status-alive-rgb), 0.14);
   --background-modifier-error: rgba(200, 30, 44, 0.14);
   --background-modifier-error-rgb: 200, 30, 44;
   --background-modifier-form-field: var(--rg-surface-alt);
-  --background-modifier-hover: rgba(156, 111, 24, 0.12);
+  --background-modifier-hover: rgba(var(--rg-accent-gold-rgb), 0.12);
 
   --text-normal: var(--rg-text);
   --text-muted: var(--rg-text-muted);
-  --text-faint: rgba(109, 99, 83, 0.6);
+  --text-faint: rgba(var(--rg-text-muted-rgb), 0.6);
   --text-error: var(--rg-accent-crimson);
   --text-success: var(--rg-status-alive);
   --text-accent: var(--rg-accent-gold);
   --text-accent-hover: var(--rg-accent-gold-bright);
   --text-on-accent: #fffaf0;
-  --text-selection: rgba(156, 111, 24, 0.22);
-  --text-highlight-bg: rgba(156, 111, 24, 0.26);
+  --text-selection: rgba(var(--rg-accent-gold-rgb), 0.22);
+  --text-highlight-bg: rgba(var(--rg-accent-gold-rgb), 0.26);
 
   --interactive-normal: var(--rg-surface-alt);
   --interactive-hover: #d3c7a8;
   --interactive-accent: var(--rg-accent-gold);
   --interactive-accent-hover: var(--rg-accent-gold-bright);
-  --interactive-accent-rgb: 156, 111, 24;
+  --interactive-accent-rgb: var(--rg-accent-gold-rgb);
 
   --divider-color: var(--rg-border);
   --code-background: var(--rg-surface-alt);
@@ -297,48 +409,32 @@ a.internal-link:hover,
    ==================================================================== */
 
 .callout[data-callout="success"] {
-  --callout-color: 89, 194, 122;
+  --callout-color: var(--rg-status-alive-rgb);
   --callout-icon: sparkles;
-}
-.theme-light .callout[data-callout="success"] {
-  --callout-color: 31, 154, 79;
 }
 
 .callout[data-callout="example"] {
-  --callout-color: 240, 178, 58;
+  --callout-color: var(--rg-accent-gold-rgb);
   --callout-icon: scroll;
-}
-.theme-light .callout[data-callout="example"] {
-  --callout-color: 156, 111, 24;
 }
 
 .callout[data-callout="warning"] {
-  --callout-color: 157, 127, 224;
+  --callout-color: var(--rg-status-unknown-rgb);
   --callout-icon: eye-off;
-}
-.theme-light .callout[data-callout="warning"] {
-  --callout-color: 116, 85, 201;
 }
 
 .callout[data-callout="danger"] {
   --callout-color: 144, 137, 160;
   --callout-icon: flask-conical;
+  border-style: dashed;
 }
 .theme-light .callout[data-callout="danger"] {
   --callout-color: 111, 101, 128;
 }
-.callout[data-callout="danger"] {
-  border-style: dashed;
-}
 
 .callout[data-callout="caution"] {
-  --callout-color: 255, 122, 61;
+  --callout-color: var(--rg-status-urgent-rgb);
   --callout-icon: hammer;
-}
-.theme-light .callout[data-callout="caution"] {
-  --callout-color: 216, 90, 31;
-}
-.callout[data-callout="caution"] {
   border-style: dashed;
 }
 
@@ -361,20 +457,15 @@ a.internal-link:hover,
 .callout[data-callout="question"] {
   --callout-color: 168, 166, 161;
   --callout-icon: help-circle;
+  border-style: dashed;
 }
 .theme-light .callout[data-callout="question"] {
   --callout-color: 99, 102, 109;
 }
-.callout[data-callout="question"] {
-  border-style: dashed;
-}
 
 .callout[data-callout="quote"] {
-  --callout-color: 240, 178, 58;
+  --callout-color: var(--rg-accent-gold-rgb);
   --callout-icon: quote;
-}
-.theme-light .callout[data-callout="quote"] {
-  --callout-color: 156, 111, 24;
 }
 .callout[data-callout="quote"] .callout-content {
   font-style: italic;
@@ -439,25 +530,19 @@ a.internal-link:hover,
    The compound (no-space, same-element) form below is the one that
    actually matches; the descendant form is kept alongside it in case
    any Obsidian view context nests them instead. */
-[class*="dashboard"] .markdown-preview-view,
-[class*="dashboard"] .markdown-source-view,
-[class*="dashboard"].markdown-preview-view,
-[class*="dashboard"].markdown-source-view {
+[class*="dashboard"] :is(.markdown-preview-view, .markdown-source-view),
+[class*="dashboard"]:is(.markdown-preview-view, .markdown-source-view) {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
 }
 
-.theme-dark [class*="dashboard"] .markdown-preview-view,
-.theme-dark [class*="dashboard"] .markdown-source-view,
-.theme-dark [class*="dashboard"].markdown-preview-view,
-.theme-dark [class*="dashboard"].markdown-source-view {
+.theme-dark [class*="dashboard"] :is(.markdown-preview-view, .markdown-source-view),
+.theme-dark [class*="dashboard"]:is(.markdown-preview-view, .markdown-source-view) {
   background-image: linear-gradient(180deg, rgba(6, 6, 8, 0.42), rgba(6, 6, 8, 0.64)), var(--rg-backdrop-world);
 }
-.theme-dark [class*="dashboard"][class*="sr"] .markdown-preview-view,
-.theme-dark [class*="dashboard"][class*="sr"] .markdown-source-view,
-.theme-dark [class*="dashboard"][class*="sr"].markdown-preview-view,
-.theme-dark [class*="dashboard"][class*="sr"].markdown-source-view {
+.theme-dark [class*="dashboard"][class*="sr"] :is(.markdown-preview-view, .markdown-source-view),
+.theme-dark [class*="dashboard"][class*="sr"]:is(.markdown-preview-view, .markdown-source-view) {
   background-image: linear-gradient(180deg, rgba(6, 6, 8, 0.42), rgba(6, 6, 8, 0.64)), var(--rg-backdrop-session);
 }
 /* Light mode uses its own lighter overlay instead of the dark-mode
@@ -465,16 +550,12 @@ a.internal-link:hover,
    would fight the parchment card color and read muddy. The overlay is
    strong enough to keep card text legible over whatever image a user
    sets, light or dark. */
-.theme-light [class*="dashboard"] .markdown-preview-view,
-.theme-light [class*="dashboard"] .markdown-source-view,
-.theme-light [class*="dashboard"].markdown-preview-view,
-.theme-light [class*="dashboard"].markdown-source-view {
+.theme-light [class*="dashboard"] :is(.markdown-preview-view, .markdown-source-view),
+.theme-light [class*="dashboard"]:is(.markdown-preview-view, .markdown-source-view) {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.72)), var(--rg-backdrop-world);
 }
-.theme-light [class*="dashboard"][class*="sr"] .markdown-preview-view,
-.theme-light [class*="dashboard"][class*="sr"] .markdown-source-view,
-.theme-light [class*="dashboard"][class*="sr"].markdown-preview-view,
-.theme-light [class*="dashboard"][class*="sr"].markdown-source-view {
+.theme-light [class*="dashboard"][class*="sr"] :is(.markdown-preview-view, .markdown-source-view),
+.theme-light [class*="dashboard"][class*="sr"]:is(.markdown-preview-view, .markdown-source-view) {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.72)), var(--rg-backdrop-session);
 }
 
@@ -514,9 +595,23 @@ a.internal-link:hover,
    (those use hardcoded RGB triplets on purpose -- Canon stays gold
    everywhere, it's a semantic label, not a mode accent). The two
    attribute selectors chained together require both substrings on the
-   same element's class list. */
-[class*="dashboard"][class*="sr"] {
+   same element's class list.
+
+   Combined below with the card-level crimson-metadata selector
+   (`.callout[data-callout="card"][data-callout-metadata~="crimson"]`):
+   the declaration block is byte-identical between the two, and a
+   Canvas file-embed does not carry the source note's cssclasses down
+   into the embedded content (confirmed via dev-tools DOM inspection --
+   no reachable hook for "which file is this embed from" exists
+   anywhere in a canvas node's rendered subtree), so the card-metadata
+   selector is what makes a card still read crimson when it's embedded
+   in a Canvas widget-board, without needing the dashboard's own "sr"
+   class to reach the embed. Session Running's cards use this metadata
+   for exactly that reason. */
+[class*="dashboard"][class*="sr"],
+.callout[data-callout="card"][data-callout-metadata~="crimson"] {
   --rg-accent-gold: var(--rg-accent-crimson);
+  --rg-accent-gold-rgb: var(--rg-accent-crimson-rgb);
   --rg-accent-gold-bright: var(--rg-accent-crimson-bright);
   --interactive-accent: var(--rg-accent-crimson);
   --interactive-accent-hover: var(--rg-accent-crimson-bright);
@@ -599,6 +694,17 @@ a.internal-link:hover,
 }
 /* Cards sit directly on the photo backdrop with just a tinted
    background, no glass-blur effect. */
+/* Every card is a fixed, equal size: no half/full-width distinction, no
+   content-driven height. Title bar stays its natural height; content
+   area fills the rest and scrolls internally if it overflows. Without
+   this, each row's height comes from its tallest cell's CONTENT
+   (calendar, long NPC list, data tables), which no amount of gap/
+   padding tightening can fix -- a fixed card height makes total page
+   height fully predictable: N rows x height + gap, not content-
+   dependent. Pick a height tall enough for your densest card content
+   (a die-roller button grid or a calendar month view, for example)
+   to avoid internal scrolling; 400px works well for typical dashboard
+   widgets. */
 [class*="dashboard"] .callout[data-callout="card"] {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -606,14 +712,20 @@ a.internal-link:hover,
   border-radius: 8px;
   margin: 0;
   background: rgba(13, 13, 16, 0.6);
+  height: 400px;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  flex-direction: column;
 }
 .canvas-sr .callout[data-callout="card"] {
-  -webkit-backdrop-filter: none ;
-  backdrop-filter: none ;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   border: 1px solid var(--rg-border);
   border-radius: 8px;
   margin: 0;
   background: rgba(13, 13, 16, 0.16);
+  height: 100%;
+  box-sizing: border-box;
 }
 .theme-light [class*="dashboard"] .callout[data-callout="card"] {
   background: rgba(255, 255, 255, 0.72);
@@ -643,10 +755,6 @@ a.internal-link:hover,
 .canvas-sr .markdown-preview-sizer > .el-div:has(> .callout[data-callout="card"]) {
   height: 100%;
 }
-.canvas-sr .callout[data-callout="card"] {
-  height: 100%;
-  box-sizing: border-box;
-}
 /* Avoid container-type:size on .canvas-node or .canvas-node-container:
    it breaks Obsidian's own Canvas virtualization, so cards fall back to
    their raw placeholder text (the block reference label, e.g. "Dashboard
@@ -657,24 +765,6 @@ a.internal-link:hover,
    node) to decide when to swap a node from placeholder to fully-
    rendered embed. container-type:inline-size (width axis only) is
    safe, since it leaves height/block-size in normal flow. */
-/* Crimson card variant, scoped to the callout itself via metadata
-   (`[!card|crimson]`), not an ancestor class -- so it still applies
-   when this exact callout renders inside a Canvas embed. A Canvas
-   file-embed does not carry the source note's cssclasses down into the
-   embedded content (confirmed via dev-tools DOM inspection -- no
-   reachable hook for "which file is this embed from" exists anywhere
-   in a canvas node's rendered subtree). Session Running's cards use
-   this so they read crimson in both the dashboard note and its Canvas
-   widget-board, without needing the dashboard's own "sr" class to
-   reach the embed. */
-.callout[data-callout="card"][data-callout-metadata~="crimson"] {
-  --rg-accent-gold: var(--rg-accent-crimson);
-  --rg-accent-gold-bright: var(--rg-accent-crimson-bright);
-  --interactive-accent: var(--rg-accent-crimson);
-  --interactive-accent-hover: var(--rg-accent-crimson-bright);
-  --text-accent: var(--rg-accent-crimson-bright);
-  --text-accent-hover: var(--rg-accent-crimson);
-}
 [class*="dashboard"] .callout[data-callout="card"] .callout-icon {
   display: none;
 }
@@ -696,23 +786,6 @@ a.internal-link:hover,
   backdrop-filter: none;
   border: none;
   padding: 0;
-}
-/* Every card is a fixed, equal size: no half/full-width distinction, no
-   content-driven height. Title bar stays its natural height; content
-   area fills the rest and scrolls internally if it overflows. Without
-   this, each row's height comes from its tallest cell's CONTENT
-   (calendar, long NPC list, data tables), which no amount of gap/
-   padding tightening can fix -- a fixed card height makes total page
-   height fully predictable: N rows x height + gap, not content-
-   dependent. Pick a height tall enough for your densest card content
-   (a die-roller button grid or a calendar month view, for example)
-   to avoid internal scrolling; 400px works well for typical dashboard
-   widgets. */
-[class*="dashboard"] .callout[data-callout="card"] {
-  height: 400px;
-  padding: 0.6rem 0.9rem;
-  display: flex;
-  flex-direction: column;
 }
 [class*="dashboard"] .callout[data-callout="card"] .callout-title {
   flex: 0 0 auto;
@@ -783,13 +856,12 @@ a.internal-link:hover,
 }
 .rg-pill-alive,
 .rg-pill-gospel {
-  color: rgb(89, 194, 122);
-  background: rgba(89, 194, 122, 0.16);
+  color: rgb(var(--rg-status-alive-rgb));
+  background: rgba(var(--rg-status-alive-rgb), 0.16);
 }
 .theme-light .rg-pill-alive,
 .theme-light .rg-pill-gospel {
-  color: rgb(31, 154, 79);
-  background: rgba(31, 154, 79, 0.14);
+  background: rgba(var(--rg-status-alive-rgb), 0.14);
 }
 .rg-pill-canon {
   color: var(--rg-accent-gold-bright);
@@ -797,29 +869,26 @@ a.internal-link:hover,
 }
 .rg-pill-dm-only,
 .rg-pill-unknown {
-  color: rgb(157, 127, 224);
-  background: rgba(157, 127, 224, 0.16);
+  color: rgb(var(--rg-status-unknown-rgb));
+  background: rgba(var(--rg-status-unknown-rgb), 0.16);
 }
 .theme-light .rg-pill-dm-only,
 .theme-light .rg-pill-unknown {
-  color: rgb(116, 85, 201);
-  background: rgba(116, 85, 201, 0.14);
+  background: rgba(var(--rg-status-unknown-rgb), 0.14);
 }
 .rg-pill-deceased {
-  color: rgb(139, 143, 151);
-  background: rgba(139, 143, 151, 0.18);
+  color: rgb(var(--rg-status-deceased-rgb));
+  background: rgba(var(--rg-status-deceased-rgb), 0.18);
 }
 .theme-light .rg-pill-deceased {
-  color: rgb(107, 111, 118);
-  background: rgba(107, 111, 118, 0.16);
+  background: rgba(var(--rg-status-deceased-rgb), 0.16);
 }
 .rg-pill-urgent {
-  color: rgb(255, 122, 61);
-  background: rgba(255, 122, 61, 0.16);
+  color: rgb(var(--rg-status-urgent-rgb));
+  background: rgba(var(--rg-status-urgent-rgb), 0.16);
 }
 .theme-light .rg-pill-urgent {
-  color: rgb(216, 90, 31);
-  background: rgba(216, 90, 31, 0.14);
+  background: rgba(var(--rg-status-urgent-rgb), 0.14);
 }
 .rg-pill-tracker {
   color: var(--text-muted);
@@ -849,21 +918,19 @@ a.internal-link:hover,
    expected to set those rather than override th/td directly. Covers a
    solid gold header band, alternating body-row zebra striping, visible
    borders between rows, and a gold row-hover highlight. */
-.theme-dark {
+.theme-dark,
+.theme-light {
   --table-header-background: color-mix(in srgb, var(--rg-accent-gold) 14%, var(--rg-surface));
   --table-header-background-hover: color-mix(in srgb, var(--rg-accent-gold) 20%, var(--rg-surface));
-  --table-row-alt-background: rgba(255, 255, 255, 0.045);
   --table-row-background-hover: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
   --table-row-alt-background-hover: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
   --table-border-color: var(--rg-border);
 }
+.theme-dark {
+  --table-row-alt-background: rgba(255, 255, 255, 0.045);
+}
 .theme-light {
-  --table-header-background: color-mix(in srgb, var(--rg-accent-gold) 14%, var(--rg-surface));
-  --table-header-background-hover: color-mix(in srgb, var(--rg-accent-gold) 20%, var(--rg-surface));
   --table-row-alt-background: rgba(0, 0, 0, 0.035);
-  --table-row-background-hover: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
-  --table-row-alt-background-hover: color-mix(in srgb, var(--rg-accent-gold) 16%, transparent);
-  --table-border-color: var(--rg-border);
 }
 .markdown-rendered th {
   border-bottom: 2px solid var(--rg-accent-gold);
@@ -890,7 +957,7 @@ a.internal-link:hover,
   border-right: 1px solid var(--rg-border);
 }
 .workspace-ribbon .side-dock-ribbon-action {
-  color: var(--rg-accent-gold-bright) ;
+  color: var(--rg-accent-gold-bright);
 }
 .workspace-ribbon .side-dock-ribbon-action:hover {
   color: var(--rg-accent-gold-bright);
@@ -925,7 +992,7 @@ a.internal-link:hover,
 .mod-root .workspace-tab-header:not(.is-active):hover,
 .mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
 .mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-title {
-  color: var(--rg-accent-gold-bright) ;
+  color: var(--rg-accent-gold-bright);
 }
 .mod-root .workspace-tab-header.is-active {
   color: var(--rg-text);
@@ -970,8 +1037,8 @@ a.internal-link:hover,
    specificity boost + !important, since this kind of "selected/active
    state" rule tends to lose to Obsidian's own base CSS otherwise. */
 .suggestion-item.is-selected.is-selected {
-  background-color: color-mix(in srgb, var(--rg-accent-gold) 18%, transparent) ;
-  color: var(--rg-accent-gold-bright) ;
+  background-color: color-mix(in srgb, var(--rg-accent-gold) 18%, transparent);
+  color: var(--rg-accent-gold-bright);
 }
 
 /* ====================================================================
@@ -998,7 +1065,7 @@ a.internal-link:hover,
 }
 .mod-left-split .workspace-tab-header:not(.is-active):hover,
 .mod-right-split .workspace-tab-header:not(.is-active):hover {
-  color: var(--rg-accent-gold-bright) ;
+  color: var(--rg-accent-gold-bright);
 }
 .mod-left-split .workspace-tab-header.is-active,
 .mod-right-split .workspace-tab-header.is-active {
@@ -1038,8 +1105,10 @@ a.internal-link:hover,
 
 /* Native indentation guide lines -- Obsidian ships these as a real
    custom property, no hand-built borders needed. */
-.theme-dark { --nav-indentation-guide-color: var(--rg-accent-gold); }
-.theme-light { --nav-indentation-guide-color: var(--rg-accent-gold); }
+.theme-dark,
+.theme-light {
+  --nav-indentation-guide-color: var(--rg-accent-gold);
+}
 
 /* Folder/file name text: bold, same font as note body. */
 .nav-folder-title-content,
@@ -1076,7 +1145,7 @@ a.internal-link:hover,
 }
 .nav-folder-title:hover .nav-folder-title-content::before,
 .nav-folder-title.is-active.is-active .nav-folder-title-content::before {
-  background-color: var(--rg-accent-gold-bright) ;
+  background-color: var(--rg-accent-gold-bright);
 }
 
 /* File icon. Tracks currentColor, so it automatically follows the
@@ -1144,13 +1213,14 @@ a.internal-link:hover,
      a solid color but not gradient syntax. Solid warm umber-charcoal
      base + the gold dot-grid, both solid colors. */
   --canvas-background: #17110c;
-  --canvas-dot-pattern: rgba(240, 178, 58, 0.35);
-  --canvas-color: 240, 178, 58;
+  --canvas-dot-pattern: rgba(var(--rg-accent-gold-rgb), 0.35);
+  --canvas-color: var(--rg-accent-gold-rgb);
   --canvas-color-opacity: 0.05;
 }
 .theme-light {
   --canvas-background: var(--rg-ground);
-  --canvas-color: 156, 111, 24;
+  --canvas-dot-pattern: rgba(var(--rg-accent-gold-rgb), 0.35);
+  --canvas-color: var(--rg-accent-gold-rgb);
   --canvas-color-opacity: 0.05;
 }
 .canvas-node-container {
@@ -1253,9 +1323,9 @@ a.internal-link:hover,
    touched here; the plugin's own internal layout (ability score grid,
    HP bar, etc.) is left alone.
    ==================================================================== */
-.theme-dark {
+.theme-dark,
+.theme-light {
   --statblock-background-color: var(--rg-surface);
-  --statblock-primary-color: var(--rg-accent-gold-bright);
   --statblock-rule-color: var(--rg-accent-gold);
   --statblock-bar-color: var(--rg-accent-gold);
   --statblock-border-color: var(--rg-border);
@@ -1264,32 +1334,22 @@ a.internal-link:hover,
   --statblock-box-shadow-y-offset: 0;
   --statblock-box-shadow-blur: 1em;
   --statblock-font-color: var(--rg-text);
-  --statblock-heading-font-color: var(--rg-accent-gold-bright);
   --statblock-heading-font: var(--rg-font-display);
   --statblock-property-font-color: var(--rg-text);
-  --statblock-property-name-font-color: var(--rg-accent-gold-bright);
-  --statblock-section-heading-font-color: var(--rg-accent-gold-bright);
   --statblock-section-heading-border-color: var(--rg-accent-gold);
   --statblock-image-border-color: var(--rg-accent-gold);
 }
+.theme-dark {
+  --statblock-primary-color: var(--rg-accent-gold-bright);
+  --statblock-heading-font-color: var(--rg-accent-gold-bright);
+  --statblock-property-name-font-color: var(--rg-accent-gold-bright);
+  --statblock-section-heading-font-color: var(--rg-accent-gold-bright);
+}
 .theme-light {
-  --statblock-background-color: var(--rg-surface);
   --statblock-primary-color: var(--rg-accent-gold);
-  --statblock-rule-color: var(--rg-accent-gold);
-  --statblock-bar-color: var(--rg-accent-gold);
-  --statblock-border-color: var(--rg-border);
-  --statblock-box-shadow-color: var(--rg-accent-gold);
-  --statblock-box-shadow-x-offset: 0;
-  --statblock-box-shadow-y-offset: 0;
-  --statblock-box-shadow-blur: 1em;
-  --statblock-font-color: var(--rg-text);
   --statblock-heading-font-color: var(--rg-accent-gold);
-  --statblock-heading-font: var(--rg-font-display);
-  --statblock-property-font-color: var(--rg-text);
   --statblock-property-name-font-color: var(--rg-accent-gold);
   --statblock-section-heading-font-color: var(--rg-accent-gold);
-  --statblock-section-heading-border-color: var(--rg-accent-gold);
-  --statblock-image-border-color: var(--rg-accent-gold);
 }
 
 /* ====================================================================
@@ -1354,9 +1414,6 @@ a.internal-link:hover,
   padding: 5px 8px;
   white-space: pre-wrap;
 }
-.callout.callout[data-callout~="infobox"] table {
-  margin: 0;
-}
 /* The blanket margin:0 above crushes prose paragraphs together with
    zero breathing room -- fine for table-only infobox content, unreadable
    for denser prose. Tables stay flush (rule above); paragraphs get real
@@ -1410,8 +1467,7 @@ a.internal-link:hover,
    `.dice-roller-result` (real plugin output, untouched) is repositioned
    to sit in that exact same spot instead of floating beside it, and the
    attr() label is hidden via :has() so the two never show at once. */
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller,
-.canvas-sr .callout[data-callout="card"] .dice-roller {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller {
   position: relative;
   width: 52px;
   height: 52px;
@@ -1421,10 +1477,8 @@ a.internal-link:hover,
   background: var(--rg-accent-crimson);
   margin: 0;
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller-button,
-.canvas-sr .callout[data-callout="card"] .dice-roller-button,
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller-formula,
-.canvas-sr .callout[data-callout="card"] .dice-roller-formula {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller-button,
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller-formula {
   display: none;
 }
 /* Always-visible gold label ABOVE the button, naming the die, separate
@@ -1446,8 +1500,7 @@ a.internal-link:hover,
   font-size: 0.8rem;
   margin-bottom: 0.35rem;
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller::before,
-.canvas-sr .callout[data-callout="card"] .dice-roller::before {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller::before {
   content: attr(data-dice);
   position: absolute;
   inset: 0;
@@ -1460,12 +1513,10 @@ a.internal-link:hover,
   font-size: 0.85rem;
   pointer-events: none;
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller:has(.dice-roller-result:not(:empty))::before,
-.canvas-sr .callout[data-callout="card"] .dice-roller:has(.dice-roller-result:not(:empty))::before {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller:has(.dice-roller-result:not(:empty))::before {
   display: none;
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller-result,
-.canvas-sr .callout[data-callout="card"] .dice-roller-result {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller-result {
   position: absolute;
   inset: 0;
   display: flex;
@@ -1475,34 +1526,25 @@ a.internal-link:hover,
   font-weight: 700;
   font-size: 1.25rem;
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d4"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d4"] {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="1d4"] {
   clip-path: polygon(50% 6%, 96% 94%, 4% 94%);
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d6"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d6"] {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="1d6"] {
   border-radius: 6px;
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d8"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d8"] {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="1d8"] {
   clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%);
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d10"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d10"],
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d12"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d12"],
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d100"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d100"] {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="1d10"],
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="1d12"],
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="1d100"] {
   clip-path: polygon(50% 2%, 98% 38%, 80% 96%, 20% 96%, 2% 38%);
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d20"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d20"],
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="2d20"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="2d20"] {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="1d20"],
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="2d20"] {
   clip-path: polygon(25% 2%, 75% 2%, 98% 50%, 75% 98%, 25% 98%, 2% 50%);
 }
-[class*="dashboard"][class*="sr"] .callout[data-callout="card"] .dice-roller[data-dice="1d2"],
-.canvas-sr .callout[data-callout="card"] .dice-roller[data-dice="1d2"] {
+:is([class*="dashboard"][class*="sr"], .canvas-sr) .callout[data-callout="card"] .dice-roller[data-dice="1d2"] {
   border-radius: 50%;
 }
 

@@ -53,6 +53,42 @@ The core CSS:
 }
 ```
 
+### Accent colors, borders, and Canvas, all tunable with Style Settings
+
+The gold accent pair (`--rg-accent-gold`, `--rg-accent-gold-bright`), the
+crimson accent pair (`--rg-accent-crimson`, `--rg-accent-crimson-bright`),
+the border/divider color (`--rg-border`, which also drives Obsidian's own
+`--divider-color`), and the Canvas board background and dot-grid color
+are each hardcoded with a light-mode and dark-mode value out of the box,
+so the theme looks and works exactly the same whether or not you install
+anything else.
+
+**Optional dependency: [Style Settings](https://github.com/mgmeyers/obsidian-style-settings)
+by mgmeyers.** Install it and you get a real settings-pane UI for all
+seven colors, each with its own separate light-mode and dark-mode
+picker. Settings -> Style Settings -> Rathgar Gold. Every default in
+that pane already matches this theme's built-in colors, so installing
+Style Settings and never touching a single control changes nothing,
+it's purely opt-in customization, not a requirement to use the theme.
+
+![Style Settings accent color controls](media/style-settings-accents.png)
+
+![Style Settings border and Canvas controls](media/style-settings-borders-canvas.png)
+
+**New in 1.1.0:** border/divider color and the Canvas board background
+and dot-grid color are now Style Settings controls too, alongside the
+existing accent color pair. That's seven tunable colors in total: gold,
+gold bright, crimson, crimson bright, border/divider, Canvas background,
+Canvas dot grid.
+
+**Fixed in 1.1.0:** switching a dashboard or card to the crimson accent
+(the `sr` class, or a card's `crimson` metadata tag) recolored links,
+headings, and interactive highlights, but left card borders gold. The
+border color was reading a separate RGB-triplet variable that the
+crimson swap never touched. Fixed by having the crimson swap reassign
+that RGB variable too, so borders now switch to crimson along with
+everything else.
+
 ### Optional backdrop photos, your own
 
 Dashboard notes and Canvas cards support a full-bleed background photo
@@ -169,6 +205,14 @@ Roller](https://github.com/Obsidian-TTRPG-Community/dice-roller) render
 as die-shaped buttons (d4 triangle, d6 rounded square, d8/d10/d12/d20
 polygons, d2/d100 variants) with a gold label above and the result
 displayed in the same spot after rolling.
+
+**Install both Dice Roller and [RPG Detect Dice
+Roll](https://github.com/solorpgstudio/obsidian-rpg-detect-dice-roll)
+together.** Dice Roller renders the die-shaped button this theme styles,
+but it needs RPG Detect Dice Roll installed alongside it to actually
+find and convert an inline `dice: XdY` string into a clickable roll in
+the first place, install only one and the other half of this feature
+doesn't work.
 
 ![Dice Roller buttons](media/dice-roller.jpg)
 
@@ -353,10 +397,12 @@ special treatment beyond default styling.
 | Canvas (core Obsidian feature, not a plugin) | the Obsidian team | Custom background token set, dot-grid color, crimson card borders/backdrops |
 | [Fantasy Statblocks](https://github.com/Obsidian-TTRPG-Community/fantasy-statblocks) | Jeremy Valentine | Gold glow frame via the plugin's own theming variables |
 | [Dice Roller](https://github.com/Obsidian-TTRPG-Community/dice-roller) | Jeremy Valentine | Die-shaped roll buttons with gold labels |
+| [RPG Detect Dice Roll](https://github.com/solorpgstudio/obsidian-rpg-detect-dice-roll) | solorpgstudio | Works alongside Dice Roller for inline `dice: XdY` detection, install both together, the die-shaped button styling above depends on Dice Roller being present too |
 | [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | Michael Brenan | Glass-panel query blocks, dashboard-card integration |
 | [Buttons](https://github.com/shabegom/buttons) | shabegom | Flex-row layout inside dashboard cards |
 | [Kanban](https://github.com/mgmeyers/obsidian-kanban) | mgmeyers | Themed session/chapter divider cards |
 | [Editing Toolbar](https://github.com/PKM-er/obsidian-editing-toolbar) | Cuman | Gold icon/background theming for its Custom Aesthetic mode |
+| [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) | mgmeyers | Real settings-pane UI for all seven tunable colors (both accent pairs, border/divider, Canvas background, Canvas dot grid), separate light/dark pickers per color |
 
 TTRPG - Rathgar Gold's own CSS replaces the need for a folder-coloring plugin like
 File Color with a pure-CSS depth-based layering technique. Nothing to
@@ -388,10 +434,12 @@ name:
 
 - **[Fantasy Statblocks](https://github.com/Obsidian-TTRPG-Community/fantasy-statblocks)** by Jeremy Valentine
 - **[Dice Roller](https://github.com/Obsidian-TTRPG-Community/dice-roller)** by Jeremy Valentine
+- **[RPG Detect Dice Roll](https://github.com/solorpgstudio/obsidian-rpg-detect-dice-roll)** by solorpgstudio
 - **[Dataview](https://github.com/blacksmithgu/obsidian-dataview)** by Michael Brenan
 - **[Buttons](https://github.com/shabegom/buttons)** by shabegom
 - **[Kanban](https://github.com/mgmeyers/obsidian-kanban)** by mgmeyers
 - **[Editing Toolbar](https://github.com/PKM-er/obsidian-editing-toolbar)** by Cuman
+- **[Style Settings](https://github.com/mgmeyers/obsidian-style-settings)** by mgmeyers
 
 Fonts: [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative)
 by Natanael Gama, licensed under the [SIL Open Font License](fonts/OFL.txt).
