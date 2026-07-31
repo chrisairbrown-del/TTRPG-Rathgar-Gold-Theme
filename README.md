@@ -89,6 +89,16 @@ crimson swap never touched. Fixed by having the crimson swap reassign
 that RGB variable too, so borders now switch to crimson along with
 everything else.
 
+**Fixed in 1.1.1:** on Obsidian 1.13.4 and later, every callout's
+border and icon color rendered broken instead of the intended gold,
+crimson, or status color. Obsidian's core CSS stopped auto-wrapping
+`--callout-color` in `rgb(...)` on that version, and this theme's
+callout rules had been supplying a bare RGB triplet (or a `var()`
+reference to one) expecting Obsidian to do that wrapping itself. Fixed
+by wrapping every `--callout-color` declaration in `rgb(...)` directly,
+across both dark and light mode. No colors changed, callouts on 1.13.4+
+now match how they always looked on older versions.
+
 ### Optional backdrop photos, your own
 
 Dashboard notes and Canvas cards support a full-bleed background photo
