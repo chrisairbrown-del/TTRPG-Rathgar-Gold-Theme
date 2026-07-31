@@ -409,62 +409,62 @@ a.internal-link:hover,
    ==================================================================== */
 
 .callout[data-callout="success"] {
-  --callout-color: var(--rg-status-alive-rgb);
+  --callout-color: rgb(var(--rg-status-alive-rgb));
   --callout-icon: sparkles;
 }
 
 .callout[data-callout="example"] {
-  --callout-color: var(--rg-accent-gold-rgb);
+  --callout-color: rgb(var(--rg-accent-gold-rgb));
   --callout-icon: scroll;
 }
 
 .callout[data-callout="warning"] {
-  --callout-color: var(--rg-status-unknown-rgb);
+  --callout-color: rgb(var(--rg-status-unknown-rgb));
   --callout-icon: eye-off;
 }
 
 .callout[data-callout="danger"] {
-  --callout-color: 144, 137, 160;
+  --callout-color: rgb(144, 137, 160);
   --callout-icon: flask-conical;
   border-style: dashed;
 }
 .theme-light .callout[data-callout="danger"] {
-  --callout-color: 111, 101, 128;
+  --callout-color: rgb(111, 101, 128);
 }
 
 .callout[data-callout="caution"] {
-  --callout-color: var(--rg-status-urgent-rgb);
+  --callout-color: rgb(var(--rg-status-urgent-rgb));
   --callout-icon: hammer;
   border-style: dashed;
 }
 
 .callout[data-callout="info"] {
-  --callout-color: 168, 166, 161;
+  --callout-color: rgb(168, 166, 161);
   --callout-icon: info;
 }
 .theme-light .callout[data-callout="info"] {
-  --callout-color: 99, 102, 109;
+  --callout-color: rgb(99, 102, 109);
 }
 
 .callout[data-callout="tip"] {
-  --callout-color: 79, 184, 176;
+  --callout-color: rgb(79, 184, 176);
   --callout-icon: lightbulb;
 }
 .theme-light .callout[data-callout="tip"] {
-  --callout-color: 43, 136, 128;
+  --callout-color: rgb(43, 136, 128);
 }
 
 .callout[data-callout="question"] {
-  --callout-color: 168, 166, 161;
+  --callout-color: rgb(168, 166, 161);
   --callout-icon: help-circle;
   border-style: dashed;
 }
 .theme-light .callout[data-callout="question"] {
-  --callout-color: 99, 102, 109;
+  --callout-color: rgb(99, 102, 109);
 }
 
 .callout[data-callout="quote"] {
-  --callout-color: var(--rg-accent-gold-rgb);
+  --callout-color: rgb(var(--rg-accent-gold-rgb));
   --callout-icon: quote;
 }
 .callout[data-callout="quote"] .callout-content {
