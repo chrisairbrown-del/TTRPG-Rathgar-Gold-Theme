@@ -32,6 +32,17 @@ appended to your dashboard class, e.g. `my-dashboard-sr`) to switch to
 the crimson accent and the session backdrop slot instead of gold. Leave
 it out for the default gold, world-building look.
 
+If a specific dashboard's card count is fixed and doesn't divide evenly
+by 3 (seven cards, for example, leaving the last one alone in a
+half-empty row), add "uneven" anywhere in that note's `cssclasses`
+(`my-dashboard-uneven`, or a separate `uneven` class entry) to stretch
+the last card to fill the row instead of leaving it stranded. This is
+opt-in, not automatic: it only checks whether your `cssclasses` says
+"uneven," not your actual card count, so only add it to a dashboard
+you know is genuinely uneven and stays that way, don't add it to a
+dashboard whose card count already divides evenly by 3 or one you plan
+to keep adding cards to.
+
 ![Dashboard card grid](media/dashboard-grid.jpg)
 
 The core CSS:
@@ -98,6 +109,16 @@ reference to one) expecting Obsidian to do that wrapping itself. Fixed
 by wrapping every `--callout-color` declaration in `rgb(...)` directly,
 across both dark and light mode. No colors changed, callouts on 1.13.4+
 now match how they always looked on older versions.
+
+**Fixed in 1.1.2:** the last-card-spans-full-width behavior (see
+**Dashboard card grids** above) used to fire on every dashboard note
+automatically, based purely on card count. That meant a dashboard whose
+card count already divided evenly by 3, a clean 2-row grid with nothing
+wrong, still had its last card wrongly stretched full-width, since the
+rule had no way to tell "this dashboard needs it" from "this dashboard
+doesn't." Fixed by making the behavior opt-in via the new "uneven"
+`cssclasses` value described above, instead of applying to every
+dashboard by default.
 
 ### Optional backdrop photos, your own
 
