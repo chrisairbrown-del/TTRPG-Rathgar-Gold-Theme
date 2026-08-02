@@ -678,18 +678,33 @@ a.internal-link:hover,
 [class*="dashboard"] .mod-frontmatter {
   display: none;
 }
-/* If a dashboard's card count doesn't divide evenly by 3, the selector
-   below spans the last card full-width instead of leaving a partially-
-   filled row. Obsidian wraps each top-level callout in its own
-   .el-div, and that div (not the .callout itself) is the actual direct
-   child of .markdown-preview-sizer, the grid container -- grid-column
-   only affects direct grid children, so it has to target .el-div.
-   :has() is used instead of :last-child because a trailing .mod-footer
+/* Opt-in only, via the "uneven" substring in a note's cssclasses
+   (e.g. `dashboard-wb-uneven`, or `dashboard-wb uneven` as two
+   separate class entries) -- same substring-matching convention this
+   theme already uses for the "sr" mode toggle above. This does NOT
+   fire on a plain `dashboard` class alone. A dashboard's card count
+   only sometimes fails to divide evenly by 3 (a 6-card dashboard is a
+   clean 2-row grid, a 7-card dashboard leaves the last card alone in a
+   half-empty row), and there's no CSS-only way to detect a specific
+   dashboard instance's own card count from inside the stylesheet, so
+   this can't safely auto-detect "this dashboard needs it" the way the
+   rest of the dashboard treatment auto-applies from the "dashboard"
+   substring alone. Add "uneven" to cssclasses only on a dashboard note
+   whose card count is fixed and genuinely not a multiple of 3; adding
+   it to an evenly-divisible dashboard, or to one whose card count
+   changes over time, will wrongly stretch whatever card is last in the
+   file.
+
+   Obsidian wraps each top-level callout in its own .el-div, and that
+   div (not the .callout itself) is the actual direct child of
+   .markdown-preview-sizer, the grid container -- grid-column only
+   affects direct grid children, so it has to target .el-div. :has()
+   is used instead of :last-child because a trailing .mod-footer
    sibling means none of the .el-div wrappers are actually :last-child;
    :has() selects the .el-div that contains a card callout AND has no
    following .el-div sibling, which is correct regardless of what
    non-.el-div elements come after it. */
-[class*="dashboard"] .markdown-preview-sizer > .el-div:has(> .callout[data-callout="card"]):not(:has(~ .el-div)) {
+[class*="dashboard"][class*="uneven"] .markdown-preview-sizer > .el-div:has(> .callout[data-callout="card"]):not(:has(~ .el-div)) {
   grid-column: 1 / -1;
 }
 /* Cards sit directly on the photo backdrop with just a tinted
