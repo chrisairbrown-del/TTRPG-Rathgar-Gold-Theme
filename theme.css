@@ -151,13 +151,13 @@ settings:
   --rg-ground: #0a0a0c;
   --rg-surface: #131316;
   --rg-surface-alt: #1a1a1e;
-  --rg-border: rgba(var(--rg-accent-gold-rgb), 0.35);
+  --rg-border: color-mix(in srgb, var(--rg-accent-gold-rgb) 35%, transparent);
   --rg-text: #f2f0ec;
   --rg-text-muted: #a8a6a1;
   --rg-text-muted-rgb: 168, 166, 161;
 
   --rg-accent-gold: #f0b23a;
-  --rg-accent-gold-rgb: 240, 178, 58;
+  --rg-accent-gold-rgb: rgb(240, 178, 58);
   --rg-accent-gold-bright: #ffc966;
   --rg-accent-crimson: #e0343f;
   --rg-accent-crimson-rgb: 224, 52, 63;
@@ -184,7 +184,7 @@ settings:
   --background-modifier-error: rgba(224, 52, 63, 0.18);
   --background-modifier-error-rgb: 224, 52, 63;
   --background-modifier-form-field: var(--rg-surface-alt);
-  --background-modifier-hover: rgba(var(--rg-accent-gold-rgb), 0.12);
+  --background-modifier-hover: color-mix(in srgb, var(--rg-accent-gold-rgb) 12%, transparent);
 
   --text-normal: var(--rg-text);
   --text-muted: var(--rg-text-muted);
@@ -194,8 +194,8 @@ settings:
   --text-accent: var(--rg-accent-gold-bright);
   --text-accent-hover: var(--rg-accent-gold);
   --text-on-accent: var(--rg-ground);
-  --text-selection: rgba(var(--rg-accent-gold-rgb), 0.28);
-  --text-highlight-bg: rgba(var(--rg-accent-gold-rgb), 0.32);
+  --text-selection: color-mix(in srgb, var(--rg-accent-gold-rgb) 28%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--rg-accent-gold-rgb) 32%, transparent);
 
   --interactive-normal: var(--rg-surface-alt);
   --interactive-hover: #232329;
@@ -217,7 +217,7 @@ settings:
   --rg-ground: #ddd3ba;
   --rg-surface: #e9e0c8;
   --rg-surface-alt: #cfc2a0;
-  --rg-border: rgba(var(--rg-accent-gold-rgb), 0.35);
+  --rg-border: color-mix(in srgb, var(--rg-accent-gold-rgb) 35%, transparent);
   --rg-text: #26211a;
   --rg-text-muted: #6d6353;
   --rg-text-muted-rgb: 109, 99, 83;
@@ -225,7 +225,7 @@ settings:
   /* Deep honey bronze: deliberately less saturated than a true gold,
      since a more vivid hue clashes with the parchment ground. */
   --rg-accent-gold: #9c6f18;
-  --rg-accent-gold-rgb: 156, 111, 24;
+  --rg-accent-gold-rgb: rgb(156, 111, 24);
   --rg-accent-gold-bright: #bd8c2a;
   --rg-accent-crimson: #c81e2c;
   --rg-accent-crimson-rgb: 200, 30, 44;
@@ -250,7 +250,7 @@ settings:
   --background-modifier-error: rgba(200, 30, 44, 0.14);
   --background-modifier-error-rgb: 200, 30, 44;
   --background-modifier-form-field: var(--rg-surface-alt);
-  --background-modifier-hover: rgba(var(--rg-accent-gold-rgb), 0.12);
+  --background-modifier-hover: color-mix(in srgb, var(--rg-accent-gold-rgb) 12%, transparent);
 
   --text-normal: var(--rg-text);
   --text-muted: var(--rg-text-muted);
@@ -260,8 +260,8 @@ settings:
   --text-accent: var(--rg-accent-gold);
   --text-accent-hover: var(--rg-accent-gold-bright);
   --text-on-accent: #fffaf0;
-  --text-selection: rgba(var(--rg-accent-gold-rgb), 0.22);
-  --text-highlight-bg: rgba(var(--rg-accent-gold-rgb), 0.26);
+  --text-selection: color-mix(in srgb, var(--rg-accent-gold-rgb) 22%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--rg-accent-gold-rgb) 26%, transparent);
 
   --interactive-normal: var(--rg-surface-alt);
   --interactive-hover: #d3c7a8;
@@ -414,7 +414,7 @@ a.internal-link:hover,
 }
 
 .callout[data-callout="example"] {
-  --callout-color: rgb(var(--rg-accent-gold-rgb));
+  --callout-color: var(--rg-accent-gold-rgb);
   --callout-icon: scroll;
 }
 
@@ -464,7 +464,7 @@ a.internal-link:hover,
 }
 
 .callout[data-callout="quote"] {
-  --callout-color: rgb(var(--rg-accent-gold-rgb));
+  --callout-color: var(--rg-accent-gold-rgb);
   --callout-icon: quote;
 }
 .callout[data-callout="quote"] .callout-content {
@@ -1228,13 +1228,13 @@ a.internal-link:hover,
      a solid color but not gradient syntax. Solid warm umber-charcoal
      base + the gold dot-grid, both solid colors. */
   --canvas-background: #17110c;
-  --canvas-dot-pattern: rgba(var(--rg-accent-gold-rgb), 0.35);
+  --canvas-dot-pattern: color-mix(in srgb, var(--rg-accent-gold-rgb) 35%, transparent);
   --canvas-color: var(--rg-accent-gold-rgb);
   --canvas-color-opacity: 0.05;
 }
 .theme-light {
   --canvas-background: var(--rg-ground);
-  --canvas-dot-pattern: rgba(var(--rg-accent-gold-rgb), 0.35);
+  --canvas-dot-pattern: color-mix(in srgb, var(--rg-accent-gold-rgb) 35%, transparent);
   --canvas-color: var(--rg-accent-gold-rgb);
   --canvas-color-opacity: 0.05;
 }
